@@ -45,11 +45,14 @@ class Logger extends WC_Logger {
 	 * Save an Error log.
 	 *
 	 * @param string $msg The error message.
+	 * @param array  $context
+	 *
 	 * @return void
 	 * @since 1.0.0
 	 */
-	public function logError( string $msg ): void {
-		$this->error( $msg, self::CONTEXT );
+	public function logError( string $msg, array $context = array() ): void {
+		$context = array_merge( self::CONTEXT, $context );
+		$this->error( $msg, $context );
 	}
 
 	/**

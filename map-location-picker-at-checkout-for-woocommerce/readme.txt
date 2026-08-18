@@ -3,8 +3,8 @@ Contributors: uriahs-victor
 Tags: woocommerce, location picker, checkout map, geolocation, google map
 Requires at least: 5.5
 Requires PHP: 7.4
-Tested up to: 7.0
-Stable tag: 1.11.2
+Tested up to: 7.1
+Stable tag: 1.11.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -279,6 +279,12 @@ Post it on the [support forum](https://wordpress.org/support/plugin/map-location
 Always take a backup before updating your plugins!
 
 == Changelog ==
+
+= 1.11.3 (2026-08-18) =
+* [Improvement] Add logging for Google API errors in Cost by Distance shipping calculations.
+* [Dev] Updated Freemius SDK.
+* [Info] Tested on WP 7.1.
+* [Info] Tested on WC 11.0.
 
 = 1.11.2 (2026-05-18) =
 * [Dev] Updated plugin headers to state tested up to versions.
