@@ -33,6 +33,7 @@ class General_Notices extends Notice {
 		$this->createPrintusReleaseNotice();
 		$this->createShippingRefactoredNotice();
 		$this->createWCBlocksIncompatibilityNotice();
+		$this->createDistanceMatrixDeprecatedNotice();
 	}
 
 	/**
@@ -179,12 +180,55 @@ class General_Notices extends Notice {
 		}
 
 		$content = array(
-			'title' => __( 'Kikote - WooCommerce Blocks Checkout Not Supported', 'map-location-picker-at-checkout-for-woocommerce' ),
-			'body'  => __( 'Hey! It looks like you are making use of the WooCommerce Blocks Checkout. Unfortunately, its incompatible with Kikote. You need to switch to the classic checkout to use the plugin features.', 'map-location-picker-at-checkout-for-woocommerce' ),
+			'title' => __( 'Kikote - Blocks Checkout Support Is On The Way', 'map-location-picker-at-checkout-for-woocommerce' ),
+			'body'  => sprintf(
+				/* translators: 1: opening link tag to the support page, 2: closing link tag. */
+				__( 'Hey! It looks like your store is using the WooCommerce Blocks Checkout. We are working on bringing Kikote to the Blocks Checkout, but for now the plugin only works with the classic checkout, so you will need to switch to it to use Kikote\'s features. Want to know where we are with Blocks support? %1$sOpen a support ticket%2$s and we will give you the latest update.', 'map-location-picker-at-checkout-for-woocommerce' ),
+				'<a href="' . esc_url( 'https://lpacwp.com/contact' ) . '" target="_blank" rel="noopener noreferrer">',
+				'</a>'
+			),
 			'cta'   => __( 'Show me how', 'map-location-picker-at-checkout-for-woocommerce' ),
 			'link'  => 'https://lpacwp.com/docs/switching-to-classic-checkout/',
 		);
 
 		$this->create_notice_markup( 'wc_blocks_incompatible', $content );
+	}
+
+	/**
+	 * Warn store owners who still calculate shipping with Google's Distance Matrix API.
+	 *
+	 * Google has deprecated the Distance Matrix API in favour of the Routes API, so stores
+	 * that use the Cost by Distance feature need to switch before it stops working.
+	 * The notice is hidden once the "Use Routes API" option is on and a Routes API key is saved.
+	 *
+	 * @return void
+	 * @since 1.11.5
+	 */
+	private function createDistanceMatrixDeprecatedNotice(): void {
+
+		// Cost by Distance (and the Shipping_Settings model) only exist in the PRO build.
+		if ( ! LPAC_IS_PREMIUM_VERSION || ! class_exists( \Lpac\Pro\Models\Plugin_Settings\Shipping_Settings::class ) ) {
+			return;
+		}
+
+		// Only stores using the Cost by Distance feature make Distance Matrix API requests.
+		if ( ! \Lpac\Pro\Models\Plugin_Settings\Shipping_Settings::costByDistanceEnabled() ) {
+			return;
+		}
+
+		// Already switched over: Routes API is turned on and has a key to use.
+		$routes_api_key = trim( \Lpac\Pro\Models\Plugin_Settings\Shipping_Settings::getRoutesApiKey() );
+		if ( \Lpac\Pro\Models\Plugin_Settings\Shipping_Settings::useRoutesApi() && $routes_api_key !== '' ) {
+			return;
+		}
+
+		$content = array(
+			'title' => __( 'Kikote - Google Distance Matrix API Deprecated', 'map-location-picker-at-checkout-for-woocommerce' ),
+			'body'  => __( 'Google has deprecated the Distance Matrix API which Kikote uses to calculate your Cost by Distance shipping. It will stop working in the future, so please switch to the new Routes API by turning on the "Use Routes API" option and adding a Routes API key in the Kikote shipping settings.', 'map-location-picker-at-checkout-for-woocommerce' ),
+			'cta'   => __( 'Show me how', 'map-location-picker-at-checkout-for-woocommerce' ),
+			'link'  => 'https://lpacwp.com/docs/how-to-get-a-google-routes-api-key-for-kikote/',
+		);
+
+		$this->create_notice_markup( 'distance_matrix_api_deprecated', $content );
 	}
 }

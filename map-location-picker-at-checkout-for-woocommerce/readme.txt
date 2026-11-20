@@ -4,7 +4,7 @@ Tags: woocommerce, location picker, checkout map, geolocation, google map
 Requires at least: 5.5
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 1.11.4
+Stable tag: 1.12.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,9 +16,11 @@ https://www.youtube.com/watch?v=vDlIxPeBs1M
 
 Do you run a WooCommerce store where you need more detailed location information from a customer? If so, then why not let them choose their exact location on Google Maps? 
 
-Kikote (pronounced Key-Ko-tay) is a Location Picker At Checkout plugin for WooCommerce which allows store owners to add more flexibility to their WooCommerce store by letting their customers choose exactly where they'd like their product(s) delivered. 
+Kikote (pronounced Key-Ko-tay) is a Location Picker At Checkout plugin for WooCommerce. It adds a Google Map to your checkout so customers can mark the exact spot that matters for their order. That spot can be:
 
-This plugin is excellent for stores with delivery personnel that ship products to customers within a moderate geographical area. It can also work for websites which offer Pickup services such as Private Taxi websites.
+- **Where you deliver to.** A restaurant or grocery store that delivers orders to customers.
+- **Where you pick up from.** A scrap metal and recycling business that collects materials from customers' homes or yards.
+- **Where you provide a service.** A cleaning company, plumber or mobile car wash that needs to know which home or building to go to.
 
 Kikote - Location Picker At Checkout for WooCommerce enables store owners to get more precise location details without having to contact customers via other means for location information or directions. With this plugin, lots of time can be saved by allowing customers to select their exact location on Google Maps at checkout with WooCommerce.
 
@@ -36,7 +38,7 @@ Once thats done you'll have the normal WooCommerce checkout page and the plugin 
 
 ## How Can Location Picker At Checkout for WooCommerce Help Me?
 
-Kikote is a Checkout Location Picker plugin for WooCommerce that is suitable for any website that offers Delivery or Pickups for their customers. A Delivery website example would be an online restaurant, a Pickup website example would be a private taxi website. The plugin adds a Google map on the WooCommerce checkout page that customers can use to select their desired location. Alternatively, the plugin can be set up to also allow it to automatically detect the customer's location on checkout page load and allow them to make any corrections
+Kikote is a Checkout Location Picker plugin for WooCommerce that suits any store that needs to know where a customer is: for a delivery, a pickup, or a service at the customer's address. A restaurant delivers to the location, a recycling business picks up from it, and a cleaning company works at it. The plugin adds a Google map on the WooCommerce checkout page that customers can use to select their desired location. Alternatively, the plugin can be set up to also allow it to automatically detect the customer's location on checkout page load and allow them to make any corrections
 
 Kikote - Location Picker at Checkout makes use of the Google Maps API to carry out it's functions; it can work as any of the following:
 
@@ -110,14 +112,31 @@ Customers will only be able to select the shipping method that is available for 
 
 ### Below are a few types of stores that would benefit tremendously from this plugin:
 
-- Online food delivery websites
-- Online supermarkets
-- Online furniture websites
-- Restaurants offering delivery via their website
-- Hardware Rental & Delivery websites
-- Car Rental websites
-- Pickup service websites
-- Taxi and pickup scheduling websites
+**Delivering to the customer**
+
+- Restaurants and food delivery websites
+- Online supermarkets and grocery stores
+- Florists and cake shops
+- Water, gas and firewood delivery
+- Furniture and appliance stores
+- Hardware and equipment rental with delivery
+
+**Picking up from the customer**
+
+- Scrap metal, recycling and junk removal
+- Laundry and dry cleaning pickup
+- Courier and parcel pickup services
+- Taxi, shuttle and private driver bookings
+- Car towing and roadside assistance
+
+**Working at the customer's location**
+
+- Home cleaning and pest control
+- Plumbers, electricians and handymen
+- Mobile car wash and detailing
+- Lawn care and pool cleaning
+- Event equipment setup, such as tents and bounce houses
+- Mobile pet grooming
 - And more
 
 ### Free Features ⭐
@@ -255,30 +274,52 @@ Post it on the [support forum](https://wordpress.org/support/plugin/map-location
 
 == Screenshots ==
 
-1. Plugin Settings Dashboard
-2. Map Visibility Rules Dashboard
-3. Checkout Page Map View (Before customer clicks "Detect Current Location" button)
-4. Checkout Page Map View (After customer clicks "Detect Current Location" button and selects their location)
-5. Order Received Page with Map
-6. View Order Page (Past Order) with Map
-7. Map view of the customer delivery location on shop order page (in the WordPress dashboard)
-8. Delivery location button inside email (goes to customer selected location when clicked)
-9. Delivery location QR Code inside email (goes to customer selected location when scanned)
-10. Custom map and custom map marker (PRO)
-11. Multiple saved addresses feature for customers (PRO)
-12. Shipping Cost by Region (aka Shipping Zones by Drawing) feature (PRO)
-13. Shipping Cost applied to custom shipping method for a previously drawn shipping region (PRO)
-14. Shipping Cost by Store Location (PRO)
-15. Shipping Cost by Store Distance (PRO)
-16. Location Picker at Checkout and Delivery & Pickup Scheduling plugin activated at the same time
-17. Map Builder (PRO) Create custom maps that can be placed anywhere on your WooCommerce website
-18. Places Autocomplete search box inside the checkout map (PRO)
+1. Customers can pin their exact delivery or pickup spot on the checkout map
+2. Customers can choose the store they order from
+3. The location can be shown on the order received page
+4. Customers can see the location on their past orders
+5. The exact location on the admin order screen
+6. A link to the location in order emails
+7. Or a QR code that can be scanned
+8. General settings
+9. Choose when the map shows with visibility rules
+10. Add your store locations, this feature can also work as "pickup locations"
+11. Works with Chwazi - Delivery & Pickup Scheduling plugin
+12. Search for an address right on the map (PRO)
+13. Returning customers can pick a saved address (PRO)
+14. Draw regions and set their prices (PRO)
+15. Regions and their prices on the checkout map (PRO)
+16. Charge for shipping by driving distance (PRO)
+17. A shipping price for each store (PRO)
+18. See your orders on one map (PRO)
+19. Build maps of your serviced areas with Map Builder (PRO)
+20. Show those maps on any page with a shortcode (PRO)
 
 == Upgrade Notice ==
 
 Always take a backup before updating your plugins!
 
 == Changelog ==
+
+= 1.12.0 (2026-11-18) =
+* [Change] Map info windows now show as a rounded card with the close button in the corner, so the address no longer sits under an empty header row.
+* [Improvement] The email map link, static map or QR code can now be placed after the order table ("Link Location" setting).
+* [Improvement] New "Link Text" setting for the map link in order emails, so you can replace "Delivery Location" with wording that suits your store.
+* [Improvement] The Plugins page now reminds you to back up your site when a major or minor update is available.
+* [Improvement PRO] Added an admin notice for stores using the Google Distance Matrix API for Cost by Distance shipping, since Google has deprecated it. Switch to the Routes API to hide it.
+* [Fix] Translation files placed in the plugin's languages folder were not loaded on WordPress versions before 6.7.
+* [Fix] The Places Autocomplete address field kept its old text when customers clicked the map or dragged the pin to choose their location.
+* [Fix] The map link in order emails didn't show when "Link Location" had never been saved. It now appears before the order table by default.
+* [Fix] When Places Autocomplete was only on the billing street address, the shipping street address field was hidden too, so customers shipping to a different address couldn't fill it in.
+* [Fix] Town / City stayed empty for some addresses, so customers had to type it before WooCommerce would accept the order.
+* [Fix PRO] On sites installed from 1.11 on, the "Places Autocomplete Type" setting offered and sent the "Precise Address" type meant for the old autocomplete.
+* [Fix PRO] Address suggestions and the search box on the checkout map didn't appear if the "Country restrictions" setting had never been saved.
+* [Fix PRO] Every checkout refresh logged a PHP warning when the customer was farther away than the last Cost by Distance range.
+* [Fix PRO] The Kikote log filled with "Origin coordinates not set" errors when the store selector sets the distance origin and the customer hadn't picked a store yet.
+* [Fix PRO] Maps added with the `[kikote_map]` shortcode were blank on block themes.
+* [Dev] The `kikote_use_new_places_autocomplete_api` filter now also decides which street address fields are hidden and which PRO place types are offered.
+* [Dev] Updated Freemius SDK.
+* [Info] Tested on WC 11.3.
 
 = 1.11.4 (2026-10-14) =
 * [Dev] Updated Freemius SDK.

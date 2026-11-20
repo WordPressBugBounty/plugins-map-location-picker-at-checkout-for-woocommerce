@@ -33,12 +33,15 @@ class I18n {
 	 *
 	 * @since    1.0.0
 	 */
-	public function load_plugin_textdomain() {
+	public function load_plugin_textdomain(): void {
+		// This file is in includes/Bootstrap/, so three dirname() calls reach the plugin folder.
+		// WordPress 6.7+ also registers the "Domain Path" header itself; this call covers older
+		// versions for translations shipped in the plugin's languages folder.
 
 		load_plugin_textdomain(
 			'map-location-picker-at-checkout-for-woocommerce',
 			false,
-			dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/'
+			dirname( dirname( dirname( plugin_basename( __FILE__ ) ) ) ) . '/languages/'
 		);
 	}
 }

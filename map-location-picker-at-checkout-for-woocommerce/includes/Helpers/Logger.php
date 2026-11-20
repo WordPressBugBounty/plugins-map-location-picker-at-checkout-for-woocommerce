@@ -34,11 +34,14 @@ class Logger extends WC_Logger {
 	 * Save a Critical log.
 	 *
 	 * @param string $msg The error message.
+	 * @param array  $context
+	 *
 	 * @return void
 	 * @since 1.0.0
 	 */
-	public function logCritical( string $msg ): void {
-		$this->critical( $msg, self::CONTEXT );
+	public function logCritical( string $msg, array $context = array() ): void {
+		$context = array_merge( self::CONTEXT, $context );
+		$this->critical( $msg, $context );
 	}
 
 	/**

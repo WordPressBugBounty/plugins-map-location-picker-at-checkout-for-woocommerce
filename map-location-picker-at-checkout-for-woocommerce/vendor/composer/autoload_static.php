@@ -291,6 +291,7 @@ class ComposerStaticInit993a252c6a799ab413a5a33aef64f5c5
         'Lpac\\Traits\\Upload_Folders' => __DIR__ . '/../..' . '/includes/Traits/Upload_Folders.php',
         'Lpac\\Views\\Admin\\Admin' => __DIR__ . '/../..' . '/includes/Views/Admin/Admin.php',
         'Lpac\\Views\\Admin\\Admin_Settings' => __DIR__ . '/../..' . '/includes/Views/Admin/Admin_Settings.php',
+        'Lpac\\Views\\Admin\\PluginUpdateNotice' => __DIR__ . '/../..' . '/includes/Views/Admin/PluginUpdateNotice.php',
         'Lpac\\Views\\Admin\\RegionList' => __DIR__ . '/../..' . '/includes/Views/Admin/RegionList.php',
         'Lpac\\Views\\Frontend\\Frontend' => __DIR__ . '/../..' . '/includes/Views/Frontend/Frontend.php',
         'Lpac\\Views\\Frontend\\Shortcodes' => __DIR__ . '/../..' . '/includes/Views/Frontend/Shortcodes.php',

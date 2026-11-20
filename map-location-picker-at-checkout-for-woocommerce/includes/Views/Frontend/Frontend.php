@@ -46,11 +46,7 @@ class Frontend {
         $default_places_autocomplete_label = get_option( 'lpac_places_autocomplete_field_label', __( 'Search Address', 'map-location-picker-at-checkout-for-woocommerce' ) );
         $map_options['places_autocomplete_field_label'] = apply_filters( 'kikote_places_autocomplete_field_label', $default_places_autocomplete_label );
         $map_options['places_autocomplete_search_box_placeholder'] = apply_filters( 'kikote_places_autocomplete_search_box_placeholder', __( 'Start typing...', 'map-location-picker-at-checkout-for-woocommerce' ) );
-        if ( General_Settings::getUseNewPlacesAutocompleteSetting() === true || version_compare( get_option( 'lpac_installed_at_version' ), 1.11, '>=' ) ) {
-            $map_options['places_autocomplete_use_new_api'] = apply_filters( 'kikote_use_new_places_autocomplete_api', true );
-        } else {
-            $map_options['places_autocomplete_use_new_api'] = apply_filters( 'kikote_use_new_places_autocomplete_api', false );
-        }
+        $map_options['places_autocomplete_use_new_api'] = General_Settings::usesNewPlacesAutocomplete();
         $map_options['places_address_components_mappings'] = apply_filters( 'places_address_components_mappings', array(
             'country'     => 'country',
             'townCity1'   => 'locality',
@@ -104,7 +100,7 @@ JAVASCRIPT;
      * @return bool
      * @deprecated Use setting from Shipping_Settings PRO class.
      */
-    private function get_cost_by_store_distance_setting() {
+    private function get_cost_by_store_distance_setting() : bool {
         $enable_cost_by_distance = get_option( 'lpac_enable_cost_by_store_distance' );
         return filter_var( $enable_cost_by_distance, FILTER_VALIDATE_BOOLEAN );
     }
@@ -498,11 +494,11 @@ JAVASCRIPT;
     }
 
     /**
-     * Hide Billing and Shipping Address 1 field by turning them to hidden input types.
+     * Hide the billing and shipping street address fields that have the Places Autocomplete (New) widget.
      *
-     * This is done so that we can make use of the NEW Google Places Autocomplete widget effectively.
+     * The new widget sits next to the field and fills it, so the field itself is hidden to avoid two address inputs.
      *
-     * @param $fields
+     * @param array $fields Checkout fields from the woocommerce_checkout_fields filter.
      *
      * @return array
      * @since 2.0.0
@@ -511,12 +507,16 @@ JAVASCRIPT;
         if ( General_Settings::isPlacesAutoCompleteEnabled() === false ) {
             return $fields;
         }
+        // The legacy widget attaches to the street address field itself, so that field must stay visible.
+        if ( General_Settings::usesNewPlacesAutocomplete() === false ) {
+            return $fields;
+        }
+        // Only hide a street address field that has the new widget next to it, or the customer couldn't type it.
         $autocomplete_fields = General_Settings::getPlacesAutocompleteFields();
-        $one_point_eleven_or_higher = version_compare( get_option( 'lpac_installed_at_version' ), 1.11, '>=' );
-        if ( LPAC_DEBUG === false && General_Settings::getUseNewPlacesAutocompleteSetting() === true && in_array( 'billing_address_1', $autocomplete_fields ) || $one_point_eleven_or_higher === true ) {
+        if ( in_array( 'billing_address_1', $autocomplete_fields, true ) ) {
             $fields['billing']['billing_address_1']['class'][] = 'hidden';
         }
-        if ( LPAC_DEBUG === false && General_Settings::getUseNewPlacesAutocompleteSetting() === true && in_array( 'shipping_address_1', $autocomplete_fields ) || $one_point_eleven_or_higher === true ) {
+        if ( in_array( 'shipping_address_1', $autocomplete_fields, true ) ) {
             $fields['shipping']['shipping_address_1']['class'][] = 'hidden';
         }
         return $fields;

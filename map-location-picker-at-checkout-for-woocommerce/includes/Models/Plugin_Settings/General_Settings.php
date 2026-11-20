@@ -59,6 +59,34 @@ class General_Settings extends Base_Model {
 	}
 
 	/**
+	 * Whether this site was installed before Places Autocomplete (New) arrived in 1.11.0.
+	 *
+	 * Only those sites can still choose the legacy widget ("Use Places Autocomplete (New)" setting); sites installed
+	 * from 1.11.0 on always get the new one and never see the setting.
+	 *
+	 * @return bool
+	 * @since 1.11.5
+	 */
+	public static function installedBeforeNewPlacesAutocomplete(): bool {
+		return version_compare( (string) get_option( 'lpac_installed_at_version' ), '1.11.0', '<' );
+	}
+
+	/**
+	 * Whether the checkout uses the Places Autocomplete (New) widget rather than the legacy one.
+	 *
+	 * The one place this is decided, so the checkout script, the hidden street address fields and the PRO place types
+	 * always agree. Use this instead of getUseNewPlacesAutocompleteSetting(), which only reads the setting.
+	 *
+	 * @return bool
+	 * @since 1.11.5
+	 */
+	public static function usesNewPlacesAutocomplete(): bool {
+		$use_new = self::installedBeforeNewPlacesAutocomplete() === false || self::getUseNewPlacesAutocompleteSetting() === true;
+
+		return (bool) apply_filters( 'kikote_use_new_places_autocomplete_api', $use_new );
+	}
+
+	/**
 	 * Get the text for the force autocomplete feature.
 	 *
 	 * @return string

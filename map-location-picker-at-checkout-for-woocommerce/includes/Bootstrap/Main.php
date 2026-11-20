@@ -42,6 +42,7 @@ use Lpac\Notices\Admin as Admin_Notices;
 use Lpac\Notices\Notice;
 use Lpac\Notices\Loader as Notices_Loader;
 use Lpac\Views\Admin\Admin as Admin_Display;
+use Lpac\Views\Admin\PluginUpdateNotice;
 use Lpac\Views\Frontend\Frontend as Frontend_Display;
 use Lpac\Views\Frontend\Shortcodes;
 use Lpac\Models\Location_Details;
@@ -149,8 +150,9 @@ class Main {
      * @access   private
      */
     private function set_locale() {
-        $plugin_i18n = new I18n();
-        $this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
+        // Main is built on "init" (or during "plugins_loaded"), so a hook on plugins_loaded
+        // added here would never run. Register the languages folder now instead.
+        ( new I18n() )->load_plugin_textdomain();
     }
 
     /**
@@ -269,6 +271,14 @@ class Main {
             $this,
             'add_plugin_action_links',
             999999,
+            2
+        );
+        // Backup reminder under the plugin's update row for major and minor releases.
+        $this->loader->add_action(
+            'in_plugin_update_message-' . LPAC_BASE_FILE . '/lpac.php',
+            new PluginUpdateNotice(),
+            'render',
+            10,
             2
         );
         // Custom admin order columns.
@@ -421,7 +431,11 @@ class Main {
          */
         $enable_map_link_in_email = get_option( 'lpac_enable_delivery_map_link_in_email' );
         if ( $enable_map_link_in_email === 'yes' ) {
-            $email_map_link_location = get_option( 'lpac_email_delivery_map_link_location' );
+            // Until "Link Location" is saved the option doesn't exist; use the first choice the settings page shows.
+            $email_map_link_location = get_option( 'lpac_email_delivery_map_link_location', 'woocommerce_email_before_order_table' );
+            if ( empty( $email_map_link_location ) ) {
+                $email_map_link_location = 'woocommerce_email_before_order_table';
+            }
             $email_map_link_location = apply_filters( 'lpac_email_delivery_map_link_location', $email_map_link_location );
             $this->loader->add_action(
                 $email_map_link_location,

@@ -81,6 +81,26 @@ class Emails_Controller {
 	}
 
 	/**
+	 * Text for the email's map link: the button's label, or the caption under the QR code.
+	 *
+	 * Comes from the "Link Text" setting, so stores using Kikote for pickups or on-site services can word it to suit.
+	 * Falls back to "Delivery Location" when the setting was never saved or was cleared, which is what the link said
+	 * before the setting existed. The lpac_email_map_location_link_button_text filter still runs last.
+	 *
+	 * @since 1.11.5
+	 * @return string
+	 */
+	private function get_link_text(): string {
+		$text = trim( (string) get_option( 'lpac_email_delivery_map_link_text', '' ) );
+
+		if ( $text === '' ) {
+			$text = __( 'Delivery Location', 'map-location-picker-at-checkout-for-woocommerce' );
+		}
+
+		return (string) apply_filters( 'lpac_email_map_location_link_button_text', $text );
+	}
+
+	/**
 	 * Create map location button link in email.
 	 *
 	 * @param string $link The link to google maps.
@@ -88,8 +108,7 @@ class Emails_Controller {
 	 */
 	private function create_delivery_location_link_button( $link ) {
 
-		$button_text = __( 'Delivery Location', 'map-location-picker-at-checkout-for-woocommerce' );
-		$button_text = apply_filters( 'lpac_email_map_location_link_button_text', $button_text );
+		$button_text = $this->get_link_text();
 		$base_color  = get_option( 'woocommerce_email_base_color' );
 		$text_color  = wc_light_or_dark( $base_color, '#202020', '#ffffff' );
 		$p_styles    = 'text-align: center; margin: 20px 0 40px 0 !important;';
@@ -129,8 +148,7 @@ class Emails_Controller {
 		* https://example.com/wp-content/uploads/lpac/qr-codes/order_id.jpg
 		*/
 		$qr_code_link           = $this->get_resource_url( $folder_name, $order_id );
-		$delivery_location_text = __( 'Delivery Location', 'map-location-picker-at-checkout-for-woocommerce' );
-		$delivery_location_text = apply_filters( 'lpac_email_map_location_link_button_text', $delivery_location_text );
+		$delivery_location_text = $this->get_link_text();
 		?>
 		<div style='text-align: center !important'>
 			<a href='<?php echo esc_attr( $link ); ?>' target='_blank'><img style='display: block !important; margin: 0 auto !important; text-align: center !important;' src='<?php echo esc_attr( $qr_code_link ); ?>'/></a>

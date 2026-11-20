@@ -17,6 +17,7 @@ if ( !defined( 'ABSPATH' ) ) {
 }
 use Lpac\Helpers\Functions as FunctionsHelper;
 use Lpac\Controllers\Map_Visibility_Controller;
+use Lpac\Models\Plugin_Settings\General_Settings;
 use Lpac\Models\Plugin_Settings\Store_Locations;
 class Admin_Settings extends \WC_Settings_Page {
     /**
@@ -314,9 +315,19 @@ HTML;
             'type'    => 'select',
             'options' => array(
                 'woocommerce_email_before_order_table' => __( 'Before Order Table', 'map-location-picker-at-checkout-for-woocommerce' ),
+                'woocommerce_email_after_order_table'  => __( 'After Order Table', 'map-location-picker-at-checkout-for-woocommerce' ),
                 'woocommerce_email_customer_details'   => __( 'Before Customer Details', 'map-location-picker-at-checkout-for-woocommerce' ),
             ),
+            'default' => 'woocommerce_email_before_order_table',
             'css'     => 'min-width:300px;',
+        );
+        $lpac_settings[] = array(
+            'name'     => __( 'Link Text', 'map-location-picker-at-checkout-for-woocommerce' ),
+            'desc_tip' => __( 'The text on the button, or under the QR code, that opens the location in Google Maps. For example "Pickup Location" or "Service Address".', 'map-location-picker-at-checkout-for-woocommerce' ),
+            'id'       => 'lpac_email_delivery_map_link_text',
+            'type'     => 'text',
+            'default'  => __( 'Delivery Location', 'map-location-picker-at-checkout-for-woocommerce' ),
+            'css'      => 'min-width:300px;',
         );
         $lpac_settings[] = array(
             'name'    => __( 'Select Emails', 'map-location-picker-at-checkout-for-woocommerce' ),
@@ -364,7 +375,7 @@ HTML;
             'css'      => 'min-width:300px;',
         );
         // In v1.11.0 we introduced Places autocomplete new. While allowing older sites to still use the old places autocomplete.
-        if ( version_compare( get_option( 'lpac_installed_at_version' ), 1.11, '<' ) ) {
+        if ( General_Settings::installedBeforeNewPlacesAutocomplete() === true ) {
             $lpac_settings[] = array(
                 'name'     => __( 'Use Places Autocomplete (New)', 'map-location-picker-at-checkout-for-woocommerce' ),
                 'desc_tip' => sprintf( __( "Enable this option to make use of Google's new Places Autocomplete API (recommended). If this option is disabled then Kikote will use the older deprecated Places Autocomplete. You will also have to update your API key if you enable this option.  %s", 'map-location-picker-at-checkout-for-woocommerce' ), "<a href='https://lpacwp.com/docs/places-autocomplete-new-feature-google-address-autofill/?utm_source=generaltab&utm_medium=lpacdashboard&utm_campaign=freedocs' target='blank'>" . self::$learn_more . '</a>' ),
@@ -375,7 +386,7 @@ HTML;
             );
         }
         // In v1.11.0 and higher show the label customization field.
-        if ( version_compare( get_option( 'lpac_installed_at_version' ), 1.11, '>=' ) ) {
+        if ( General_Settings::installedBeforeNewPlacesAutocomplete() === false ) {
             $lpac_settings[] = array(
                 'name'    => __( 'Search Field Label', 'map-location-picker-at-checkout-for-woocommerce' ),
                 'desc'    => __( 'Enter the text to use for the search field.', 'map-location-picker-at-checkout-for-woocommerce' ),

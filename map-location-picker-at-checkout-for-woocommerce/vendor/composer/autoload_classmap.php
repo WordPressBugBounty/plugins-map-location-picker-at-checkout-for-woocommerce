@@ -242,6 +242,7 @@ return array(
     'Lpac\\Traits\\Upload_Folders' => $baseDir . '/includes/Traits/Upload_Folders.php',
     'Lpac\\Views\\Admin\\Admin' => $baseDir . '/includes/Views/Admin/Admin.php',
     'Lpac\\Views\\Admin\\Admin_Settings' => $baseDir . '/includes/Views/Admin/Admin_Settings.php',
+    'Lpac\\Views\\Admin\\PluginUpdateNotice' => $baseDir . '/includes/Views/Admin/PluginUpdateNotice.php',
     'Lpac\\Views\\Admin\\RegionList' => $baseDir . '/includes/Views/Admin/RegionList.php',
     'Lpac\\Views\\Frontend\\Frontend' => $baseDir . '/includes/Views/Frontend/Frontend.php',
     'Lpac\\Views\\Frontend\\Shortcodes' => $baseDir . '/includes/Views/Frontend/Shortcodes.php',
