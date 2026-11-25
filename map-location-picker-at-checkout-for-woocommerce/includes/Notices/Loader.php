@@ -31,7 +31,9 @@ class Loader {
 	 * @return void
 	 */
 	public function load_notices() {
-		if ( get_current_user_id() !== 1 ) { // Show only to main admin.
+		// Admins only. Checking the capability instead of user ID 1, since the site
+		// owner's account often isn't the first user.
+		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 		( new Upsells_Notices() );

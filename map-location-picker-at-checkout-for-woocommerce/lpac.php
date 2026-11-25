@@ -12,7 +12,7 @@
  * Plugin Name:       Kikote - Location Picker at Checkout for WooCommerce
  * Plugin URI:        https://lpacwp.com
  * Description:       Allow customers to choose their shipping or pickup location using a map at checkout.
- * Version:          1.12.0
+ * Version:          1.12.1
  * Requires at least: 5.7
  * Author:            Uriahs Victor
  * Author URI:        https://lpacwp.com
@@ -30,7 +30,7 @@ if ( !defined( 'WPINC' ) ) {
     die;
 }
 if ( !defined( 'LPAC_VERSION' ) ) {
-    define( 'LPAC_VERSION', '1.12.0' );
+    define( 'LPAC_VERSION', '1.12.1' );
 }
 /**
  * Check PHP version
@@ -250,10 +250,8 @@ if ( function_exists( 'lpac_fs' ) ) {
             \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, false );
         }
     } );
-    // $version       = ( LPAC_DEBUG ) ? 'weekly' : 'quarterly';
-    // TODO remove version lock when Drawing manager has been migrated.
-    // https://github.com/SoaringLeads/location-picker-at-checkout-for-woocommerce-pro/issues/467
-    $version = 3.64;
+    // Test against the newest Maps release while developing, ship on the more stable quarterly channel.
+    $version = ( LPAC_DEBUG ? 'weekly' : 'quarterly' );
     $google_params = array("v={$version}");
     $libraries = array();
     $places_autocomplete = get_option( 'lpac_enable_places_autocomplete', 'no' );

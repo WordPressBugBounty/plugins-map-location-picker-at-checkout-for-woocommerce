@@ -25,6 +25,13 @@ use Lpac\Models\Plugin_Settings\Store_Locations;
 class Migrations {
 
 	/**
+	 * How many old order export files to rename per admin request.
+	 *
+	 * @var int
+	 */
+	private const EXPORT_RENAME_BATCH = 50;
+
+	/**
 	 * Plugin current version.
 	 *
 	 * @var string
@@ -219,5 +226,46 @@ class Migrations {
 
 		update_option( 'lpac_store_locations', $current_store_locations );
 		update_option( 'kikote_migrated__store_locations_shipping_method', true );
+	}
+
+	/**
+	 * Give order export files from before v1.12.1 names that can't be guessed.
+	 *
+	 * Exports used to be saved in the public uploads folder under a timestamp, so anyone
+	 * could guess the link and download customers' details. New exports aren't saved on
+	 * the server. Old ones are renamed and not deleted, since they belong to the store owner.
+	 *
+	 * @return void
+	 * @since 1.12.1
+	 */
+	public function renameOrderExportFiles(): void {
+
+		if ( get_option( 'kikote_migrated__order_export_filenames' ) ) {
+			return;
+		}
+
+		$upload_dir = wp_upload_dir( null, false );
+		$folder     = $upload_dir['basedir'] . '/lpac/order-exports/';
+		// Exports could be moved with this filter.
+		$folder = trailingslashit( (string) apply_filters( 'lpac_order-exports_path', $folder ) );
+
+		$files = is_dir( $folder ) ? scandir( $folder ) : array();
+		// Only the old export_<date>_<timestamp>.csv names; renamed files no longer match.
+		$files = preg_grep( '/^export_\d{4}-\d{2}-\d{2}_\d+\.csv$/', is_array( $files ) ? $files : array() );
+
+		// Stores can have hundreds of exports, so only some are renamed per request. The rest follow on the next ones.
+		foreach ( array_slice( $files, 0, self::EXPORT_RENAME_BATCH ) as $file ) {
+			$date = substr( $file, 0, strlen( 'export_0000-00-00' ) );
+
+			// Another request might have renamed the file already, so a failure here isn't an error.
+			@rename( $folder . $file, $folder . $date . '_x' . wp_generate_password( 32, false ) . '.csv' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		}
+
+		// Done only once a request finds nothing left to rename, so failed files are tried again.
+		if ( ! empty( $files ) ) {
+			return;
+		}
+
+		update_option( 'kikote_migrated__order_export_filenames', true );
 	}
 }

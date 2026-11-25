@@ -235,7 +235,8 @@ class Functions {
 		$zoom_level = (int) get_option( 'lpac_general_map_zoom_level', 16 );
 		$zoom_level = apply_filters( 'lpac_general_map_zoom_level', $zoom_level );
 
-		$clickable_icons = get_option( 'lpac_allow_clicking_on_map_icons', 'yes' );
+		// Off until the setting is saved, like its unchecked checkbox: clicking an icon moves the pin to that place.
+		$clickable_icons = get_option( 'lpac_allow_clicking_on_map_icons', 'no' );
 		$clickable_icons = apply_filters( 'lpac_allow_clicking_on_map_icons', $clickable_icons );
 
 		$background_color = get_option( 'lpac_map_background_color', '#eee' );

@@ -1031,13 +1031,7 @@ HTML;
             'id'        => 'lpac_export_btn',
             'link'      => LPAC_PLUGIN_ASSETS_PATH_URL . 'files/sample_export.csv',
             'value'     => __( 'Download sample export', 'map-location-picker-at-checkout-for-woocommerce' ),
-            'desc'      => sprintf(
-                __( 'A .CSV file with Order ID, Customer Name, Customer Email, Order Date, Map Link and Phone Number will be downloaded.%1$s Files are saved to: %2$s %3$s %4$s', 'map-location-picker-at-checkout-for-woocommerce' ),
-                '<br>',
-                '<code>',
-                '/wp-content/uploads/lpac/order-exports/',
-                '</code>'
-            ),
+            'desc'      => __( 'A .CSV file with Order ID, Customer Name, Customer Email, Order Date, Map Link and Phone Number will be downloaded.', 'map-location-picker-at-checkout-for-woocommerce' ),
             'is_option' => false,
         );
         $dummy_export_pro_settings[] = array(
@@ -1131,7 +1125,7 @@ HTML;
         $lpac_dummy_pro_settings[] = array(
             'name'              => __( 'Ship Only to Drawn Regions', 'map-location-picker-at-checkout-for-woocommerce' ),
             'desc'              => __( 'Yes', 'map-location-picker-at-checkout-for-woocommerce' ),
-            'desc_tip'          => __( 'If checked, a customer WILL NOT be able to place an order unless they choose a location that falls within any of your drawn regions. Pair this setting with the "Force Use of Map" general option for best results.', 'map-location-picker-at-checkout-for-woocommerce' ),
+            'desc_tip'          => __( 'If checked, shipping methods attached to Kikote\'s shipping features are not offered to customers outside your drawn regions. Shipping methods not attached to Kikote stay available. If unchecked, methods attached to Cost by Region are offered outside your regions at their WooCommerce cost, but methods with a cost of 0 stay hidden. Pair this setting with the "Force Use of Map" general option for best results.', 'map-location-picker-at-checkout-for-woocommerce' ),
             'id'                => 'lpac_ship_only_to_drawn_regions',
             'type'              => 'checkbox',
             'css'               => 'max-width:80px;',

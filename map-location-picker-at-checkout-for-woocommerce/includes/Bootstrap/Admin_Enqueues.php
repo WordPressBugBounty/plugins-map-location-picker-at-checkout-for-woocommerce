@@ -183,4 +183,25 @@ JAVASCRIPT;
         return LiteFunctionsHandler::makeScriptsModules( $tag, $handle, $src );
     }
 
+    /**
+     * Print an import map that points the Terra Draw package names at node_modules.
+     *
+     * Only used when LPAC_DEBUG is on. The draw shipping regions script is then loaded
+     * unbuilt as an ES module, and browsers can't resolve bare imports like "terra-draw"
+     * on their own. Live sites load the Parcel build, which has Terra Draw bundled, so
+     * node_modules is never needed there.
+     *
+     * @return void
+     */
+    public function printTerraDrawImportMap() : void {
+        $node_modules_url = constant( 'LPAC_PLUGIN_PATH_URL' ) . 'node_modules/';
+        $import_map = array(
+            'imports' => array(
+                'terra-draw'                     => $node_modules_url . 'terra-draw/dist/terra-draw.module.js',
+                'terra-draw-google-maps-adapter' => $node_modules_url . 'terra-draw-google-maps-adapter/dist/terra-draw-google-maps-adapter.module.js',
+            ),
+        );
+        echo '<script type="importmap">' . wp_json_encode( $import_map, JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+    }
+
 }

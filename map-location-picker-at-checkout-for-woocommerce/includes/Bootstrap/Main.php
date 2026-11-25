@@ -229,6 +229,7 @@ class Main {
         $this->loader->add_action( 'admin_init', $migrations, 'activateCostByDistanceStandard' );
         $this->loader->add_action( 'admin_init', $migrations, 'setShippingRestrictionSettings' );
         $this->loader->add_action( 'admin_init', $migrations, 'addNewStoreLocationsShippingMethodField' );
+        $this->loader->add_action( 'admin_init', $migrations, 'renameOrderExportFiles' );
         $this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
         $this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
         // Notices
