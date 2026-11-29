@@ -4,7 +4,7 @@ Tags: woocommerce, location picker, checkout map, geolocation, google map
 Requires at least: 5.5
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 1.12.1
+Stable tag: 1.12.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -226,6 +226,7 @@ This plugin is free software, and the most important features have been kept fre
 
 == Installation ==
 
+
 1. Extract the downloaded zip file and upload the `location-picker-at-checkout-for-woocommerce` folder to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
 3. Configure the plugin in WordPress Dashboard->SoaringLeads->Location Picker At Checkout
@@ -296,7 +297,15 @@ Post it on the [support forum](https://wordpress.org/support/plugin/map-location
 
 == Upgrade Notice ==
 
+= 1.12.2 =
+On 1.12.0 or 1.12.1 a "Buy a license now" message blocks this update. No license is needed: deactivate Kikote, update it from the Plugins page, then activate it again. Your settings are kept.
+
 == Changelog ==
+
+= 1.12.2 (2026-11-28) =
+* [Improvement] The Places Autocomplete options on the General settings page now show only while "Enable Feature" is turned on, and the notice text only while "Force use of Autocomplete feature" is turned on too.
+* [Improvement] The "Link Text" option now hides with the other map link options when "Add Map Link to Order Emails?" is turned off.
+* [Fix] The free version showed a "Buy a license now" notice in place of the update link, as if PRO were installed without a license. On 1.12.0 or 1.12.1, deactivate Kikote, update it from the Plugins page, then activate it again. Your settings are kept.
 
 = 1.12.1 (2026-11-25) =
 * [Change PRO] To draw a shipping region, click "Draw region" on the map, click to add points and click the first point again to close the region. Google has removed the drawing toolbar used before.

@@ -89,18 +89,6 @@
     }
     checkAPIKeyPresence();
 
-    function toggleField(fieldName) {
-      // Update to handle array of field names as well.
-
-      const field = $(fieldName);
-
-      if (!field) {
-        return;
-      }
-
-      field.closest("tr").toggle();
-    }
-
     /**
      * Toggle "Add Map Link to Order Emails?" on Generals Settings page.
      */
@@ -114,12 +102,14 @@
       const addToEmailChecked = addToEmail.is(":checked");
       const linkType = $("#lpac_email_delivery_map_link_type");
       const linkLocation = $("#lpac_email_delivery_map_link_location");
+      const linkText = $("#lpac_email_delivery_map_link_text");
       const selectedEmails = $("#lpac_email_delivery_map_emails");
 
       // Hide suboptions if feature disabled
       if (!addToEmailChecked) {
         linkType.closest("tr").hide();
         linkLocation.closest("tr").hide();
+        linkText.closest("tr").hide();
         selectedEmails.closest("tr").hide();
       }
 
@@ -127,78 +117,59 @@
         if (addToEmail.is(":checked")) {
           linkType.closest("tr").show();
           linkLocation.closest("tr").show();
+          linkText.closest("tr").show();
           selectedEmails.closest("tr").show();
         } else {
           linkType.closest("tr").hide();
           linkLocation.closest("tr").hide();
+          linkText.closest("tr").hide();
           selectedEmails.closest("tr").hide();
         }
       });
     }
 
     /**
-     * Toggle "Enable Places Autocomplete Feature" on Generals Settings page.
+     * Show the Places Autocomplete options on the General settings page only while the feature is enabled.
+     *
+     * The notice text also depends on "Force use of Autocomplete feature", so both checkboxes are handled together.
+     * Some of the options are only on the page for PRO, or for sites installed before or after 1.11.0.
      */
     function togglePlacesAutoCompleteOptions() {
       const placesAutoComplete = $("#lpac_enable_places_autocomplete");
 
-      if (!placesAutoComplete) {
+      if (placesAutoComplete.length < 1) {
         return;
       }
 
-      const placesAutoCompleteChecked = placesAutoComplete.is(":checked");
-      const placesAllowedFields = $("#lpac_places_autocomplete_fields");
-      const placesAutoCompleteHideMap = $("#lpac_places_autocomplete_hide_map");
-      const placesAutoCompleteCountryRestrictions = $(
-        "select[name^=lpac_places_autocomplete_country_restrictions]"
-      );
-      const placesAutoCompleteType = $("#lpac_places_autocomplete_type");
-      const placesAutoCompleteSearchbox = $(
-        "#lpac_places_autocomplete_searchbox_in_map"
-      );
       const placesAutoCompleteForced = $("#lpac_force_places_autocomplete");
+      const noticeText = $("#lpac_force_places_autocomplete_notice_text");
+      const options = $(
+        [
+          "#lpac_use_new_places_autocomplete_api",
+          "#lpac_places_autocomplete_field_label",
+          "#lpac_force_places_autocomplete",
+          "#lpac_places_autocomplete_fields",
+          "#lpac_places_autocomplete_hide_map",
+          "#lpac_places_autocomplete_searchbox_in_map",
+          "select[name^=lpac_places_autocomplete_country_restrictions]",
+          "#lpac_places_autocomplete_type",
+        ].join(",")
+      );
 
-      if (!placesAutoCompleteChecked) {
-        placesAllowedFields.closest("tr").hide();
-        placesAutoCompleteHideMap.closest("tr").hide();
-        placesAutoCompleteCountryRestrictions.closest("tr").hide();
-        placesAutoCompleteType.closest("tr").hide();
-        placesAutoCompleteSearchbox.closest("tr").hide();
-        placesAutoCompleteForced.closest("tr").hide();
+      /**
+       * Match the visible rows to the state of the two checkboxes.
+       */
+      function updateVisibility() {
+        const enabled = placesAutoComplete.is(":checked");
+        const forced = placesAutoCompleteForced.is(":checked");
+
+        options.closest("tr").toggle(enabled);
+        noticeText.closest("tr").toggle(enabled && forced);
       }
 
-      placesAutoComplete.on("click", () => {
-        if (placesAutoComplete.is(":checked")) {
-          placesAllowedFields.closest("tr").show();
-          placesAutoCompleteHideMap.closest("tr").show();
-          placesAutoCompleteCountryRestrictions.closest("tr").show();
-          placesAutoCompleteType.closest("tr").show();
-          placesAutoCompleteSearchbox.closest("tr").show();
-          placesAutoCompleteForced.closest("tr").show();
-        } else {
-          placesAllowedFields.closest("tr").hide();
-          placesAutoCompleteHideMap.closest("tr").hide();
-          placesAutoCompleteCountryRestrictions.closest("tr").hide();
-          placesAutoCompleteType.closest("tr").hide();
-          placesAutoCompleteSearchbox.closest("tr").hide();
-          placesAutoCompleteForced.closest("tr").hide();
-        }
-      });
-    }
-
-    /**
-     * Toggle force use of places autocomplete feature notice text field.
-     */
-    function toggleForceUsePlacesAutocompleteNoticeField() {
-      const forceUse = $("#lpac_force_places_autocomplete");
-
-      if (!forceUse.is(":checked")) {
-        toggleField("#lpac_force_places_autocomplete_notice_text");
-      }
-
-      forceUse.on("click", () => {
-        toggleField("#lpac_force_places_autocomplete_notice_text");
-      });
+      placesAutoComplete.on("change", updateVisibility);
+      placesAutoCompleteForced.on("change", updateVisibility);
+      updateVisibility();
     }
 
     /**
@@ -247,7 +218,6 @@
       }
     }
 
-    toggleForceUsePlacesAutocompleteNoticeField();
     toggleMapLinkOrderEmailOptions();
     togglePlacesAutoCompleteOptions();
     setPlottedOrdersDummyMapImage();

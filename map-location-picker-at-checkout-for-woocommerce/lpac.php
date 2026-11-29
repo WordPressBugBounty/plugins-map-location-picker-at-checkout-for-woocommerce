@@ -12,7 +12,7 @@
  * Plugin Name:       Kikote - Location Picker at Checkout for WooCommerce
  * Plugin URI:        https://lpacwp.com
  * Description:       Allow customers to choose their shipping or pickup location using a map at checkout.
- * Version:          1.12.1
+ * Version:          1.12.2
  * Requires at least: 5.7
  * Author:            Uriahs Victor
  * Author URI:        https://lpacwp.com
@@ -30,7 +30,7 @@ if ( !defined( 'WPINC' ) ) {
     die;
 }
 if ( !defined( 'LPAC_VERSION' ) ) {
-    define( 'LPAC_VERSION', '1.12.1' );
+    define( 'LPAC_VERSION', '1.12.2' );
 }
 /**
  * Check PHP version
@@ -121,39 +121,40 @@ if ( function_exists( 'lpac_fs' ) ) {
             if ( !isset( $lpac_fs ) ) {
                 // Include Freemius SDK.
                 require_once __DIR__ . '/vendor/freemius/wordpress-sdk/start.php';
-                $lpac_fs_args = array(
-                    'id'                  => '8507',
-                    'slug'                => 'map-location-picker-at-checkout-for-woocommerce',
-                    'premium_slug'        => 'map-location-picker-at-checkout-for-woocommerce-pro',
-                    'type'                => 'plugin',
-                    'public_key'          => 'pk_da07de47a2bdd9391af9020cc646d',
-                    'is_premium'          => true,
-                    'premium_suffix'      => 'PRO',
-                    'has_premium_version' => true,
-                    'has_addons'          => false,
-                    'has_paid_plans'      => true,
-                    'trial'               => array(
+                /*
+                 * Keep the array literal inside the fs_dynamic_init() call. When Freemius builds the free version from
+                 * our zip it sets 'is_premium' to false here, and it doesn't do that when the args are in a variable
+                 * (1.12.0 and 1.12.1 shipped to WordPress.org with 'is_premium' => true because of this).
+                 *
+                 * Sandbox mode (development and testing) needs the Freemius secret key. It is read from a constant that
+                 * only development sites define in wp-config.php, so the key is never in the code or the release zips.
+                 * A null secret_key is the SDK's default. bin/dist.sh refuses to build a zip that contains a secret key.
+                 */
+                $lpac_fs = fs_dynamic_init( array(
+                    'id'               => '8507',
+                    'slug'             => 'map-location-picker-at-checkout-for-woocommerce',
+                    'premium_slug'     => 'map-location-picker-at-checkout-for-woocommerce-pro',
+                    'type'             => 'plugin',
+                    'public_key'       => 'pk_da07de47a2bdd9391af9020cc646d',
+                    'is_premium'       => false,
+                    'premium_suffix'   => 'PRO',
+                    'has_addons'       => false,
+                    'has_paid_plans'   => true,
+                    'trial'            => array(
                         'days'               => 14,
                         'is_require_payment' => true,
                     ),
-                    'contact'             => true,
-                    'has_affiliation'     => 'selected',
-                    'menu'                => array(
+                    'contact'          => true,
+                    'has_affiliation'  => 'selected',
+                    'menu'             => array(
                         'slug'   => 'lpac-menu',
                         'parent' => array(
                             'slug' => 'sl-plugins-menu',
                         ),
                     ),
-                );
-                /*
-                 * Sandbox mode (development and testing) needs the Freemius secret key. It is read from a constant that only
-                 * development sites define in wp-config.php, so the key is never in the code or the release zips.
-                 * bin/dist.sh refuses to build a zip that contains a secret key.
-                 */
-                if ( defined( 'LPAC_FS_SECRET_KEY' ) && LPAC_FS_SECRET_KEY ) {
-                    $lpac_fs_args['secret_key'] = LPAC_FS_SECRET_KEY;
-                }
-                $lpac_fs = fs_dynamic_init( $lpac_fs_args );
+                    'is_live'          => true,
+                    'is_org_compliant' => true,
+                ) );
             }
             return $lpac_fs;
         }
