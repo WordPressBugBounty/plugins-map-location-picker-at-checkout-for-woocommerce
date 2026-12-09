@@ -16,11 +16,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use Lpac\Models\Plugin_Settings\General_Settings;
-use Lpac\Models\Plugin_Settings\Store_Locations;
+use Lpac\Models\LocationData;
 
 /**
  * Class responsible for checkout page validation.
+ *
+ * Since 1.13.0 the rules live in CheckoutValidator; these methods read the classic checkout's request and add the
+ * errors to WooCommerce's `woocommerce_after_checkout_validation` errors.
  *
  * @package Lpac\Controllers\CheckoutPage
  * @since 1.0.0
@@ -28,65 +30,19 @@ use Lpac\Models\Plugin_Settings\Store_Locations;
 class Validate {
 
 	/**
-	 * Check both $_POST and $fields for a form field.
+	 * The checkout rules.
 	 *
-	 * A field may sometimes not be in $_POST but be programmatically passed in $field such as in our DCash for WooCommerce plugin.
-	 *
-	 * @param string $field
-	 * @param array  $fields
-	 * @return null|string
-	 * @since 1.8.7
+	 * @var CheckoutValidator
 	 */
-	private function findFieldValue( string $field, array $fields ) {
-
-		$post_value = wp_unslash( ( $_POST[ $field ] ?? '' ) );
-		if ( is_array( $post_value ) ) {
-			$post_value = array_map( 'sanitize_text_field', $post_value );
-		} else {
-			$post_value = sanitize_text_field( $post_value );
-		}
-
-		$field_value = wp_unslash( ( $fields[ $field ] ?? '' ) );
-		if ( is_array( $field_value ) ) {
-			$field_value = array_map( 'sanitize_text_field', $field_value );
-		} else {
-			$field_value = sanitize_text_field( $field_value );
-		}
-
-		if ( ! empty( $post_value ) ) {
-			return $post_value;
-		}
-		if ( ! empty( $field_value ) ) {
-			return $field_value;
-		}
-
-		return null;
-	}
+	private $validator;
 
 	/**
-	 * Check whether to override our validation logic when a local pickup method is selected at checkout.
+	 * Class constructor.
 	 *
-	 * @param array  $fields
-	 * @param object $errors
-	 * @return bool
-	 * @since 1.8.7
+	 * @since 1.13.0
 	 */
-	private function localPickupOverride( array $fields, object $errors ): bool {
-
-		$override_local_pickup = apply_filters( 'lpac_local_pickup_override_map_validation', true, $fields, $errors );
-
-		if ( $override_local_pickup ) {
-			if ( function_exists( 'WC' ) ) {
-				$chosen_shipping_method = WC()->session->get( 'chosen_shipping_methods' );
-				$chosen_shipping_method = $chosen_shipping_method[0] ?? '';
-
-				if ( strpos( $chosen_shipping_method, 'local_pickup' ) !== false ) {
-					return true;
-				}
-			}
-		}
-
-		return false;
+	public function __construct() {
+		$this->validator = new CheckoutValidator();
 	}
 
 	/**
@@ -100,46 +56,12 @@ class Validate {
 	 */
 	public function validate_location_fields( $fields, $errors ): void {
 
-		if ( ! is_array( $fields ) && ! is_object( $errors ) ) {
+		if ( ! is_array( $fields ) || ! $errors instanceof \WP_Error ) {
 			return;
 		}
 
-		if ( General_Settings::forceUseOfMapEnabled() === false ) {
-			return;
-		}
-
-		/**
-		 * The map visibility might be changed via JS or other conditions
-		 * So we need to check if its actually shown before trying to validate
-		 */
-		if ( empty( $this->findFieldValue( 'lpac_is_map_shown', $fields ) ) ) {
-			return;
-		}
-
-		// Don't validate the location fields when local pickup option is used.
-		if ( $this->localPickupOverride( $fields, $errors ) ) {
-			return;
-		}
-
-		/**
-		 * Allow users to override this setting
-		 */
-		$custom_override = apply_filters( 'lpac_override_map_validation', false, $fields, $errors );
-
-		if ( $custom_override === true ) {
-			return;
-		}
-
-		$error_msg = '<strong>' . __( 'Please select your location using the Map.', 'map-location-picker-at-checkout-for-woocommerce' ) . '</strong>';
-
-		$error_msg = apply_filters( 'lpac_checkout_empty_cords_error_msg', $error_msg );
-
-		$latitude  = $this->findFieldValue( 'lpac_latitude', $fields );
-		$longitude = $this->findFieldValue( 'lpac_longitude', $fields );
-
-		if ( empty( $latitude ) || empty( $longitude ) ) {
-			$errors->add( 'map-used-validation', $error_msg );
-		}
+		$result = $this->validator->validateLocation( LocationData::fromClassicRequest( $fields ), array( $fields, $errors ) );
+		CheckoutValidator::addErrorsTo( $result, $errors );
 	}
 
 	/**
@@ -153,37 +75,12 @@ class Validate {
 	 */
 	public function validate_places_autocomplete( array $fields, object $errors ): void {
 
-		if ( General_Settings::isPlacesAutoCompleteEnabled() === false ) {
+		if ( ! $errors instanceof \WP_Error ) {
 			return;
 		}
 
-		$shipping_methods = $this->findFieldValue( 'shipping_method', $fields );
-
-		if ( is_array( $shipping_methods ) ) {
-			$shipping_methods = array_values( $shipping_methods );
-
-			// Don't validate this when local pickup is selected as shipping method.
-			foreach ( $shipping_methods as $shipping_method ) {
-				if ( strpos( $shipping_method, 'local_pickup' ) !== false ) {
-					return;
-				}
-			}
-		}
-
-		$places_autocomplete_used = $this->findFieldValue( 'lpac_places_autocomplete', $fields );
-
-		if ( ! empty( $places_autocomplete_used ) ) {
-			return;
-		}
-
-		$force_use = General_Settings::get_force_use_places_autocomplete_setting();
-
-		if ( $force_use === false ) {
-			return;
-		}
-
-		$text = General_Settings::get_force_places_autocomplete_notice_text();
-		$errors->add( 'places-autocomplete-validation', "<strong>$text</strong>" );
+		$result = $this->validator->validatePlacesAutocomplete( LocationData::fromClassicRequest( $fields ), $this->getChosenRateIds( $fields ) );
+		CheckoutValidator::addErrorsTo( $result, $errors );
 	}
 
 	/**
@@ -197,38 +94,33 @@ class Validate {
 	 */
 	public function validateStoreLocationSelectorDropdown( array $fields, object $errors ): void {
 
-		/**
-		 * The store dropdown visibility might be changed via JS or other conditions
-		 * So we need to check if its actually shown before trying to validate
-		 *
-		 * see changeMapVisibility() in checkout-page-map.js
-		 */
-		// TODO Maybe add an actual field that defines this rather than using the map is shown...there are chances the map is shown and the field is not.
-		if ( empty( $this->findFieldValue( 'lpac_is_map_shown', $fields ) ) ) {
+		if ( ! $errors instanceof \WP_Error ) {
 			return;
 		}
 
-		$enable_store_location_selector = Store_Locations::showStoreSelectorInCheckoutEnabled();
+		$result = $this->validator->validateStoreSelector( LocationData::fromClassicRequest( $fields ), array( $fields, $errors ) );
+		CheckoutValidator::addErrorsTo( $result, $errors );
+	}
 
-		if ( empty( $enable_store_location_selector ) ) {
-			return;
+	/**
+	 * The shipping rate IDs posted with the classic checkout, one per package.
+	 *
+	 * Read from `$_POST` first, then from `$fields`, like Kikote's own fields.
+	 *
+	 * @param array $fields The checkout fields.
+	 * @return string[]
+	 * @since 1.13.0
+	 */
+	private function getChosenRateIds( array $fields ): array {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput -- WooCommerce verified the nonce; unslashed and sanitized below.
+		$rates = $_POST['shipping_method'] ?? ( $fields['shipping_method'] ?? array() );
+
+		if ( ! is_array( $rates ) ) {
+			return array();
 		}
 
-		if ( $this->localPickupOverride( $fields, $errors ) ) {
-			return;
-		}
+		$rates = array_filter( wp_unslash( $rates ), 'is_scalar' );
 
-		$latitude  = $this->findFieldValue( 'lpac_latitude', $fields );
-		$longitude = $this->findFieldValue( 'lpac_longitude', $fields );
-		if ( empty( $latitude ) || empty( $longitude ) ) { // Don't validate until customer has selected location on map.
-			return;
-		}
-
-		$origin_store = $this->findFieldValue( 'lpac_order__origin_store', $fields );
-		if ( empty( $origin_store ) ) {
-			$error_msg = '<strong>' . __( 'Please select the store location you would like to order from.', 'map-location-picker-at-checkout-for-woocommerce' ) . '</strong>';
-			$error_msg = apply_filters( 'lpac_checkout_empty_origin_store_msg', $error_msg );
-			$errors->add( 'store-dropdown-validation', $error_msg );
-		}
+		return array_values( array_map( 'sanitize_text_field', array_map( 'strval', $rates ) ) );
 	}
 }

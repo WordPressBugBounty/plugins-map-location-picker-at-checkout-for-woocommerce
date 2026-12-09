@@ -4,10 +4,11 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit993a252c6a799ab413a5a33aef64f5c5
+class ComposerStaticInit58c78e5187054e25d67abc986b438994
 {
     public static $files = array (
         '8d50dc88e56bace65e1e72f6017983ed' => __DIR__ . '/..' . '/freemius/wordpress-sdk/start.php',
+        'e9009cc620aa4b52911bab49f82dc8a0' => __DIR__ . '/..' . '/soaringleads/plugins-page/bootstrap.php',
         '174f5545298fc44fc2ee140f23d4bfef' => __DIR__ . '/..' . '/wpbp/pointerplus/pointerplus.php',
     );
 
@@ -235,7 +236,9 @@ class ComposerStaticInit993a252c6a799ab413a5a33aef64f5c5
         'Lpac\\Compatibility\\Checkout_Provider' => __DIR__ . '/../..' . '/includes/Compatibility/Checkout_Provider.php',
         'Lpac\\Compatibility\\FunnelKit\\FunnelKit' => __DIR__ . '/../..' . '/includes/Compatibility/FunnelKit/FunnelKit.php',
         'Lpac\\Controllers\\AdminSettingsController' => __DIR__ . '/../..' . '/includes/Controllers/AdminSettingsController.php',
+        'Lpac\\Controllers\\CheckoutPage\\CheckoutValidator' => __DIR__ . '/../..' . '/includes/Controllers/CheckoutPage/CheckoutValidator.php',
         'Lpac\\Controllers\\CheckoutPage\\Controller' => __DIR__ . '/../..' . '/includes/Controllers/CheckoutPage/Controller.php',
+        'Lpac\\Controllers\\CheckoutPage\\OrderLocationWriter' => __DIR__ . '/../..' . '/includes/Controllers/CheckoutPage/OrderLocationWriter.php',
         'Lpac\\Controllers\\CheckoutPage\\Validate' => __DIR__ . '/../..' . '/includes/Controllers/CheckoutPage/Validate.php',
         'Lpac\\Controllers\\Emails_Controller' => __DIR__ . '/../..' . '/includes/Controllers/Emails_Controller.php',
         'Lpac\\Controllers\\Map_Visibility_Controller' => __DIR__ . '/../..' . '/includes/Controllers/Map_Visibility_Controller.php',
@@ -243,11 +246,13 @@ class ComposerStaticInit993a252c6a799ab413a5a33aef64f5c5
         'Lpac\\Controllers\\SiteWide\\InlineScriptsController' => __DIR__ . '/../..' . '/includes/Controllers/SiteWide/InlineScriptsController.php',
         'Lpac\\Helpers\\Functions' => __DIR__ . '/../..' . '/includes/Helpers/Functions.php',
         'Lpac\\Helpers\\Logger' => __DIR__ . '/../..' . '/includes/Helpers/Logger.php',
+        'Lpac\\Helpers\\PickupDetector' => __DIR__ . '/../..' . '/includes/Helpers/PickupDetector.php',
         'Lpac\\Helpers\\QR_Code_Generator' => __DIR__ . '/../..' . '/includes/Helpers/QR_Code_Generator.php',
         'Lpac\\Helpers\\Utilities' => __DIR__ . '/../..' . '/includes/Helpers/Utilities.php',
         'Lpac\\KikoteActivator' => __DIR__ . '/../..' . '/includes/KikoteActivator.php',
         'Lpac\\KikoteDeactivator' => __DIR__ . '/../..' . '/includes/KikoteDeactivator.php',
         'Lpac\\Models\\Base_Model' => __DIR__ . '/../..' . '/includes/Models/Base_Model.php',
+        'Lpac\\Models\\LocationData' => __DIR__ . '/../..' . '/includes/Models/LocationData.php',
         'Lpac\\Models\\Location_Details' => __DIR__ . '/../..' . '/includes/Models/Location_Details.php',
         'Lpac\\Models\\Migrations' => __DIR__ . '/../..' . '/includes/Models/Migrations.php',
         'Lpac\\Models\\Plugin_Settings\\General_Settings' => __DIR__ . '/../..' . '/includes/Models/Plugin_Settings/General_Settings.php',
@@ -260,7 +265,9 @@ class ComposerStaticInit993a252c6a799ab413a5a33aef64f5c5
         'Lpac\\Notices\\Upsells_Notices' => __DIR__ . '/../..' . '/includes/Notices/Upsells_Notices.php',
         'Lpac\\Pro\\Controllers\\AdminSettingsController' => __DIR__ . '/../..' . '/includes/Pro/Controllers/AdminSettingsController.php',
         'Lpac\\Pro\\Controllers\\Admin\\CustomPostTypes' => __DIR__ . '/../..' . '/includes/Pro/Controllers/Admin/CustomPostTypes.php',
+        'Lpac\\Pro\\Controllers\\CheckoutPage\\CheckoutValidator' => __DIR__ . '/../..' . '/includes/Pro/Controllers/CheckoutPage/CheckoutValidator.php',
         'Lpac\\Pro\\Controllers\\CheckoutPage\\Controller' => __DIR__ . '/../..' . '/includes/Pro/Controllers/CheckoutPage/Controller.php',
+        'Lpac\\Pro\\Controllers\\CheckoutPage\\OrderShippingWriter' => __DIR__ . '/../..' . '/includes/Pro/Controllers/CheckoutPage/OrderShippingWriter.php',
         'Lpac\\Pro\\Controllers\\CheckoutPage\\StoreLocations\\ShippingMethods' => __DIR__ . '/../..' . '/includes/Pro/Controllers/CheckoutPage/StoreLocations/ShippingMethods.php',
         'Lpac\\Pro\\Controllers\\CheckoutPage\\Validate' => __DIR__ . '/../..' . '/includes/Pro/Controllers/CheckoutPage/Validate.php',
         'Lpac\\Pro\\Controllers\\Draw_Shipping_Region' => __DIR__ . '/../..' . '/includes/Pro/Controllers/Draw_Shipping_Region.php',
@@ -269,9 +276,11 @@ class ComposerStaticInit993a252c6a799ab413a5a33aef64f5c5
         'Lpac\\Pro\\Controllers\\Shipping\\CostByRegion' => __DIR__ . '/../..' . '/includes/Pro/Controllers/Shipping/CostByRegion.php',
         'Lpac\\Pro\\Controllers\\Shipping\\CostByStoreLocation' => __DIR__ . '/../..' . '/includes/Pro/Controllers/Shipping/CostByStoreLocation.php',
         'Lpac\\Pro\\Controllers\\Shipping\\SetupSession' => __DIR__ . '/../..' . '/includes/Pro/Controllers/Shipping/SetupSession.php',
+        'Lpac\\Pro\\Controllers\\Shipping\\ShippingSession' => __DIR__ . '/../..' . '/includes/Pro/Controllers/Shipping/ShippingSession.php',
         'Lpac\\Pro\\Controllers\\WooCommerce_Account' => __DIR__ . '/../..' . '/includes/Pro/Controllers/WooCommerce_Account.php',
         'Lpac\\Pro\\Helpers\\Functions' => __DIR__ . '/../..' . '/includes/Pro/Helpers/Functions.php',
         'Lpac\\Pro\\Models\\Admin\\CustomPostTypes\\Map_Builder' => __DIR__ . '/../..' . '/includes/Pro/Models/Admin/CustomPostTypes/Map_Builder.php',
+        'Lpac\\Pro\\Models\\DistanceCache' => __DIR__ . '/../..' . '/includes/Pro/Models/DistanceCache.php',
         'Lpac\\Pro\\Models\\Draw_Shipping_Region' => __DIR__ . '/../..' . '/includes/Pro/Models/Draw_Shipping_Region.php',
         'Lpac\\Pro\\Models\\Export_Orders' => __DIR__ . '/../..' . '/includes/Pro/Models/Export_Orders.php',
         'Lpac\\Pro\\Models\\Location_Details' => __DIR__ . '/../..' . '/includes/Pro/Models/Location_Details.php',
@@ -300,9 +309,9 @@ class ComposerStaticInit993a252c6a799ab413a5a33aef64f5c5
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit993a252c6a799ab413a5a33aef64f5c5::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit993a252c6a799ab413a5a33aef64f5c5::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit993a252c6a799ab413a5a33aef64f5c5::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit58c78e5187054e25d67abc986b438994::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit58c78e5187054e25d67abc986b438994::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit58c78e5187054e25d67abc986b438994::$classMap;
 
         }, null, ClassLoader::class);
     }

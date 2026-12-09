@@ -34,6 +34,7 @@ class General_Notices extends Notice {
 		$this->createShippingRefactoredNotice();
 		$this->createWCBlocksIncompatibilityNotice();
 		$this->createDistanceMatrixDeprecatedNotice();
+		$this->createOriginStoresMissingCoordinatesNotice();
 	}
 
 	/**
@@ -230,5 +231,71 @@ class General_Notices extends Notice {
 		);
 
 		$this->create_notice_markup( 'distance_matrix_api_deprecated', $content );
+	}
+
+	/**
+	 * Warn when stores the customer can pick as the Cost by Distance origin have no coordinates.
+	 *
+	 * With "Use Store Selector as Origin" on, Cost by Distance measures from the store picked at checkout.
+	 * A store without coordinates gives no distance, so customers who pick it pay only the shipping
+	 * method's base price, and the only sign is an entry in the WooCommerce log. "Origin Coordinates"
+	 * can't help here: it is required only while the store selector is not the origin.
+	 *
+	 * The notice ID includes the affected store IDs, so a dismissed notice comes back when another
+	 * store loses or is added without coordinates.
+	 *
+	 * @return void
+	 * @since 1.13.0
+	 */
+	private function createOriginStoresMissingCoordinatesNotice(): void {
+
+		// Cost by Distance and the store-as-origin option only exist in the PRO build.
+		if ( ! LPAC_IS_PREMIUM_VERSION || ! class_exists( \Lpac\Pro\Models\Plugin_Settings\Shipping_Settings::class ) ) {
+			return;
+		}
+
+		if ( ! \Lpac\Pro\Models\Plugin_Settings\Shipping_Settings::costByDistanceEnabled() ) {
+			return;
+		}
+
+		// Same condition CostByDistance uses before taking the origin from the picked store.
+		if ( ! \Lpac\Models\Plugin_Settings\Store_Locations::showStoreSelectorInCheckoutEnabled() || ! \Lpac\Pro\Models\Plugin_Settings\StoreLocations::originFromStoreSelectorEnabled() ) {
+			return;
+		}
+
+		// Read the option directly: a corrupted (non-array) value would make Store_Locations::getStoreLocations() throw.
+		$store_locations = get_option( 'lpac_store_locations', array() );
+		if ( ! is_array( $store_locations ) ) {
+			return;
+		}
+
+		$store_names = array();
+		$store_ids   = array();
+		foreach ( $store_locations as $store_location ) {
+			if ( ! is_array( $store_location ) || trim( (string) ( $store_location['store_cords_text'] ?? '' ) ) !== '' ) {
+				continue;
+			}
+			$store_names[] = (string) ( $store_location['store_name_text'] ?? '' );
+			$store_ids[]   = (string) ( $store_location['store_location_id'] ?? '' );
+		}
+
+		if ( empty( $store_names ) ) {
+			return;
+		}
+
+		$store_locations_url = admin_url( 'admin.php?page=wc-settings&tab=lpac_settings&section=store_locations' );
+
+		$content = array(
+			'title' => __( 'Kikote - Store Locations Missing Coordinates', 'map-location-picker-at-checkout-for-woocommerce' ),
+			'body'  => sprintf(
+				/* translators: 1: comma separated store names, 2: opening link tag to the Store Locations settings, 3: closing link tag. */
+				__( 'Cost by Distance uses the store your customer picks at checkout as the starting point, but these stores have no coordinates: %1$s. Customers who pick them are only charged the shipping method\'s base price. %2$sAdd their coordinates in Store Locations%3$s.', 'map-location-picker-at-checkout-for-woocommerce' ),
+				'<strong>' . esc_html( implode( ', ', $store_names ) ) . '</strong>',
+				'<a href="' . esc_url( $store_locations_url ) . '">',
+				'</a>'
+			),
+		);
+
+		$this->create_notice_markup( 'origin_stores_missing_cords_' . md5( implode( ',', $store_ids ) ), $content );
 	}
 }

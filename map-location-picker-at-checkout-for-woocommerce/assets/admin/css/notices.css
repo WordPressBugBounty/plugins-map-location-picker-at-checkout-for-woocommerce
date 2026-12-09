@@ -1,78 +1,65 @@
-.lpac-admin-notice .dashicons {
-  color: #ffffff;
-  margin-right: 5px;
-}
-
+/*
+ * Admin notice styles (review, upsell and announcement notices).
+ *
+ * Shared layout across SoaringLeads plugins (Noukontan, Printus, Kikote,
+ * Chwazi and the boilerplate); only the class prefix differs. WordPress's
+ * `notice notice-info` already gives the white box and the blue left border.
+ * These rules only lay out the icon next to the text and space the actions,
+ * so the notice reads like any other wp-admin notice. Keep them scoped to the
+ * prefixed classes so nothing here can restyle WordPress core or other plugins.
+ */
 .lpac-admin-notice {
-  background: #fff;
-  box-shadow: 0 10px 10px rgb(0 0 0 / 4%);
-  display: block;
-  margin-bottom: 20px;
-  margin-top: 30px;
-  min-height: 68px;
-  padding: 10px 40px 40px 150px;
-  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
 }
 
-.lpac-notice-logo {
-  clear: both;
-  content: "";
-  display: block;
-  background-image: url("../../img/logo.png");
-  background-size: contain;
-  background-position: 0 50%;
-  width: 130px;
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
+/*
+ * Fixed size and no shrinking, so a long message can't squash the icon.
+ */
+.lpac-admin-notice .lpac-notice-logo {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: contain;
 }
 
-.lpac-notice-title {
-  font-size: 18px;
-  font-weight: 800;
-  margin: 0;
+/*
+ * min-width: 0 lets the text wrap inside the flex row instead of overflowing.
+ * The max-width keeps lines short enough to read on wide screens.
+ */
+.lpac-admin-notice .lpac-notice-content {
+  min-width: 0;
+  max-width: 760px;
 }
 
-.lpac-notice-body {
-  font-size: 16px;
-  font-weight: 400;
+/*
+ * WordPress gives notice paragraphs their own margins and padding; tighten
+ * them so the title, message and actions sit together as one block.
+ */
+.lpac-admin-notice p {
+  margin: 0 0 8px;
+  padding: 0;
 }
 
-li#lpac-notice-cta a {
-  background: #078f31;
+.lpac-admin-notice .lpac-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 0;
 }
 
-li#lpac-notice-dismiss a {
-  background: #ff0000;
+/*
+ * Dismiss is a plain, muted link so the call to action stays the only button.
+ */
+.lpac-admin-notice .lpac-notice-dismiss {
+  color: #646970;
 }
 
-.lpac-notice-body li a {
-  /* background: #F04E23; */
-  padding: 10px;
-  border-radius: 2px;
-  text-decoration: none;
-  color: #ffffff !important;
-  font-weight: 600;
-}
-
-.lpac-notice-body li {
-  float: left;
-  margin-right: 10px;
-}
-
-@media screen and (max-width: 415px) {
-  .lpac-notice-body li {
-    float: none;
-  }
-
-  #lpac-notice-dismiss {
-    margin-top: 25px;
-  }
-}
-
-@media screen and (max-width: 782px) {
-  .lpac-notice-logo {
-    background-repeat: no-repeat;
-  }
+.lpac-admin-notice .lpac-notice-dismiss:hover,
+.lpac-admin-notice .lpac-notice-dismiss:focus {
+  color: #135e96;
 }

@@ -319,6 +319,44 @@
             "install-path": "../mjaschen/phpgeo"
         },
         {
+            "name": "soaringleads/plugins-page",
+            "version": "dev-main",
+            "version_normalized": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/SoaringLeads/soaringleads-plugins-page.git",
+                "reference": "cbd5807521238f3b8c53f5aa3e19dcea73a351ab"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/SoaringLeads/soaringleads-plugins-page/zipball/cbd5807521238f3b8c53f5aa3e19dcea73a351ab",
+                "reference": "cbd5807521238f3b8c53f5aa3e19dcea73a351ab",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.4"
+            },
+            "time": "2026-12-08T22:12:00+00:00",
+            "default-branch": true,
+            "type": "library",
+            "installation-source": "dist",
+            "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ]
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "The shared \"SoaringLeads\" admin menu and plugins page used by the SoaringLeads WordPress plugins.",
+            "homepage": "https://github.com/SoaringLeads/soaringleads-plugins-page",
+            "support": {
+                "source": "https://github.com/SoaringLeads/soaringleads-plugins-page/tree/main",
+                "issues": "https://github.com/SoaringLeads/soaringleads-plugins-page/issues"
+            },
+            "install-path": "../soaringleads/plugins-page"
+        },
+        {
             "name": "wpbp/pointerplus",
             "version": "1.0.4",
             "version_normalized": "1.0.4.0",

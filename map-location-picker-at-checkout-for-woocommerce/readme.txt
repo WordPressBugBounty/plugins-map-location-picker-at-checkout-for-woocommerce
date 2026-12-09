@@ -3,8 +3,8 @@ Contributors: uriahs-victor
 Tags: woocommerce, location picker, checkout map, geolocation, google map
 Requires at least: 5.5
 Requires PHP: 7.4
-Tested up to: 7.1
-Stable tag: 1.12.2
+Tested up to: 7.2
+Stable tag: 1.13.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,7 +26,7 @@ Kikote - Location Picker At Checkout for WooCommerce enables store owners to get
 
 ## NOTE 🛑
 
-The plugin does not currently support the WooCommerce Blocks checkout. To use this plugin you need to have a normal checkout page that has the `[woocommerce_checkout]` shortcode. If you're setting up a brand new website with a fresh version of WooCommerce installed on it, then by default, WooCommerce will create your checkout page as a Blocks checkout page.
+The plugin does not currently support the WooCommerce Blocks checkout. Blocks checkout support is being worked on for release. To use this plugin you need to have a normal checkout page that has the `[woocommerce_checkout]` shortcode. If you're setting up a brand new website with a fresh version of WooCommerce installed on it, then by default, WooCommerce will create your checkout page as a Blocks checkout page.
 
 For this plugin to work, you need to **delete all contents of that blocks page** and add the shortcode: `[woocommerce_checkout]` inside it. You can see this link for reverting to classic checkout [WooCommerce doc](https://woo.com/document/cart-checkout-blocks-status/#section-6)
 
@@ -226,7 +226,6 @@ This plugin is free software, and the most important features have been kept fre
 
 == Installation ==
 
-
 1. Extract the downloaded zip file and upload the `location-picker-at-checkout-for-woocommerce` folder to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
 3. Configure the plugin in WordPress Dashboard->SoaringLeads->Location Picker At Checkout
@@ -297,10 +296,25 @@ Post it on the [support forum](https://wordpress.org/support/plugin/map-location
 
 == Upgrade Notice ==
 
+= 1.13.0 =
+On 1.12.0 or 1.12.1 a "Buy a license now" message blocks this update. No license is needed: deactivate Kikote, update it from the Plugins page, then activate it again. Your settings are kept.
+
 = 1.12.2 =
 On 1.12.0 or 1.12.1 a "Buy a license now" message blocks this update. No license is needed: deactivate Kikote, update it from the Plugins page, then activate it again. Your settings are kept.
 
 == Changelog ==
+
+= 1.13.0 (2026-12-08) =
+* [Fix] After a failed payment was retried, the order kept two copies of the delivery location (in PRO, also of the distance and region) and showed the old one.
+* [Fix] When the store location a customer picked no longer existed, the order was saved with the first store location.
+* [Fix] With Fluid Checkout, the address search field was added again each time the checkout refreshed, so copies of it piled up on the page.
+* [Change] The SoaringLeads plugins page has a new design. Each plugin shows whether it's on your site, with buttons to install, activate, upgrade or open its settings.
+* [Improvement PRO] "Origin Coordinates" under Cost by Distance must now be filled in before saving, unless "Use Store Selector as Origin" is checked. When it was empty, customers were only charged each shipping method's base price.
+* [Improvement PRO] A dashboard notice now lists store locations without coordinates when Cost by Distance uses the store picked at checkout as its starting point. Customers who picked those stores were only charged the base price.
+* [Improvement PRO] Picking an address from the search box on the checkout map now makes one Google Places request instead of two, which lowers your Google API costs.
+* [Improvement PRO] Cost by distance now asks Google for a location's distance once and reuses it for 30 minutes as the checkout refreshes, which lowers your Google API costs.
+* [Dev] Kikote sets its order meta on `woocommerce_checkout_create_order` (was `woocommerce_checkout_update_order_meta`) and replaces existing values with `update_meta_data()`.
+* [Dev] New filters: `kikote_is_pickup_rate`, `kikote_distance_cache_ttl`, `kikote_shipping_rate_cache_key_data` and `kikote_option_affects_shipping_rates`.
 
 = 1.12.2 (2026-11-28) =
 * [Improvement] The Places Autocomplete options on the General settings page now show only while "Enable Feature" is turned on, and the notice text only while "Force use of Autocomplete feature" is turned on too.

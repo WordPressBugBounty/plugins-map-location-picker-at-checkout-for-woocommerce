@@ -204,7 +204,6 @@ class Main {
         /**
          * Menus
          */
-        $this->loader->add_action( 'admin_menu', $this, 'create_admin_menu' );
         $this->loader->add_action(
             'admin_menu',
             $this,
@@ -267,6 +266,7 @@ class Main {
         $this->loader->add_action( 'woocommerce_admin_field_info_text', $plugin_admin_view, 'create_custom_wc_settings_info_text' );
         $this->loader->add_action( 'woocommerce_admin_field_upsell_banner', $plugin_admin_view, 'create_custom_wc_settings_upsell_banner' );
         $this->loader->add_action( 'woocommerce_admin_field_lpac_image', $plugin_admin_view, 'create_custom_wc_settings_image' );
+        $this->loader->add_action( 'woocommerce_admin_field_lpac_soaringleads_plugins', $plugin_admin_view, 'outputSoaringLeadsPluginCards' );
         $this->loader->add_filter(
             'plugin_action_links',
             $this,
@@ -466,12 +466,12 @@ class Main {
         $this->loader->add_action( 'wp_ajax_nopriv_lpac_checkout_map_visibility', $controller_map_visibility, 'checkout_map_visibility_ajax_handler' );
         $this->loader->add_action( 'wp_ajax_lpac_checkout_map_visibility', $controller_map_visibility, 'checkout_map_visibility_ajax_handler' );
         /*
-         * Validate checkout map details and then add the latitude and longitude to the order meta.
+         * Add the latitude, longitude, selected store and Places Autocomplete use to the order, before WooCommerce saves it.
          */
         $this->loader->add_action(
-            'woocommerce_checkout_update_order_meta',
+            'woocommerce_checkout_create_order',
             $model_location_details,
-            'saveOrderMeta',
+            'setOrderLocation',
             10,
             2
         );
@@ -550,32 +550,10 @@ class Main {
     }
 
     /**
-     * Create our SoaringLeads menu item.
+     * Add Kikote's page under the shared "SoaringLeads" menu.
      *
-     * @return void
-     * @since 1.6.12
-     */
-    public function create_admin_menu() : void {
-        $icon = file_get_contents( LPAC_PLUGIN_ASSETS_DIR . 'img/menu-icon.svg' );
-        $icon = 'data:image/svg+xml;base64,' . base64_encode( $icon );
-        $main_menu = menu_page_url( 'sl-plugins-menu', false );
-        if ( !empty( $main_menu ) ) {
-            return;
-            // Menu already added by another SoarngLeads plugin
-        }
-        add_menu_page(
-            __( 'SoaringLeads Plugins', 'map-location-picker-at-checkout-for-woocommerce' ),
-            'SoaringLeads',
-            'manage_options',
-            'sl-plugins-menu',
-            array($this, 'output_root_submenu_upsells'),
-            $icon,
-            '57.10'
-        );
-    }
-
-    /**
-     * Create custom submenu items for toplevel menu.
+     * The menu itself and its landing page come from the soaringleads/plugins-page package, which adds them on
+     * `admin_menu` at priority 9; this runs at 11, after it.
      *
      * @return void
      * @since 1.6.12
@@ -602,58 +580,6 @@ class Main {
     public function menu_item_html() {
         wp_redirect( site_url( '/wp-admin/admin.php?page=wc-settings&tab=lpac_settings', 'https' ) );
         exit;
-    }
-
-    /**
-     * HTML for root SoaringLeads page.
-     *
-     * Populate with upsell content.
-     *
-     * @since 1.6.13
-     */
-    public function output_root_submenu_upsells() {
-        ?>
-		<h1><?php 
-        esc_html_e( 'Check out our available plugins', 'map-location-picker-at-checkout-for-woocommerce' );
-        ?></h1>
-		<hr style='margin-bottom: 40px'/>
-		
-		<div style='margin-bottom: 40px'>
-		<a href='https://chwazidatetime.com/?utm_source=wpadmin&utm_medium=sl-plugins-page&utm_campaign=plugins-upsell' target='_blank'><img src='<?php 
-        echo esc_attr( LPAC_PLUGIN_ASSETS_PATH_URL . 'admin/img/delivery-and-pickup-scheduling.png' );
-        ?>' /></a>
-		<p style='font-size: 18px; font-weight: 700;'><?php 
-        echo esc_html( 'Allow customers to set their delivery/pickup date and time during order checkout.', 'map-location-picker-at-checkout-for-woocommerce' );
-        ?></p>	
-		<a href='https://chwazidatetime.com/?utm_source=wpadmin&utm_medium=sl-plugins-page&utm_campaign=plugins-upsell' target='_blank' class='button-primary'><?php 
-        esc_html_e( 'Learn More', 'map-location-picker-at-checkout-for-woocommerce' );
-        ?></a>
-		</div>
-
-		<div style='margin-bottom: 40px'>
-		<a href='https://printus.cloud/?utm_source=wpadmin&utm_medium=sl-plugins-page&utm_campaign=plugins-upsell' target='_blank'><img src='<?php 
-        echo esc_attr( LPAC_PLUGIN_ASSETS_PATH_URL . 'admin/img/printus.png' );
-        ?>' /></a>
-		<p style='font-size: 18px; font-weight: 700;'><?php 
-        esc_html_e( 'Automatically print order invoices, receipts, package slips and labels to your local printer.', 'map-location-picker-at-checkout-for-woocommerce' );
-        ?></p>
-		<a href='https://printus.cloud/?utm_source=wpadmin&utm_medium=sl-plugins-page&utm_campaign=plugins-upsell' target='_blank' class='button-primary'><?php 
-        esc_html_e( 'Learn More', 'map-location-picker-at-checkout-for-woocommerce' );
-        ?></a>
-		</div>
-
-		<div style='margin-bottom: 40px'>
-		<a href='https://lpacwp.com/?utm_source=wpadmin&utm_medium=sl-plugins-page&utm_campaign=plugins-upsell' target='_blank'><img src='<?php 
-        echo esc_attr( LPAC_PLUGIN_ASSETS_PATH_URL . 'admin/img/lpac.png' );
-        ?>' /></a>
-		<p style='font-size: 18px; font-weight: 700;'><?php 
-        esc_html_e( 'Let customers choose their shipping or pickup location using a map during checkout.', 'map-location-picker-at-checkout-for-woocommerce' );
-        ?></p>	
-		<a href='https://lpacwp.com/?utm_source=wpadmin&utm_medium=sl-plugins-page&utm_campaign=plugins-upsell' target='_blank' class='button-primary'><?php 
-        esc_html_e( 'Learn More', 'map-location-picker-at-checkout-for-woocommerce' );
-        ?></a>
-		</div>
-		<?php 
     }
 
 }

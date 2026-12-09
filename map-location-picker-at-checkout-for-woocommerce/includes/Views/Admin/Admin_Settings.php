@@ -1766,29 +1766,10 @@ HTML;
             'id'   => 'lpac_more',
             'type' => 'title',
         );
+        // The other SoaringLeads plugins, as the same cards as the SoaringLeads menu page (from the soaringleads/plugins-page package).
         $lpac_settings[] = array(
-            'type'      => 'lpac_image',
-            'src'       => LPAC_PLUGIN_ASSETS_PATH_URL . 'admin/img/delivery-and-pickup-scheduling.png',
-            'desc'      => __( 'Allow customers to set their delivery/pickup date and time during order checkout.', 'map-location-picker-at-checkout-for-woocommerce' ) . " <a href='https://wordpress.org/plugins/delivery-and-pickup-scheduling-for-woocommerce/' target='_blank'>" . self::$learn_more . '</a>',
-            'height'    => '280px',
-            'url'       => 'https://wordpress.org/plugins/delivery-and-pickup-scheduling-for-woocommerce/',
-            'is_option' => false,
-        );
-        $lpac_settings[] = array(
-            'type'      => 'lpac_image',
-            'src'       => LPAC_PLUGIN_ASSETS_PATH_URL . 'admin/img/printus.png',
-            'desc'      => __( 'Automatically print order invoices, receipts, package slips and labels to your local printer.', 'map-location-picker-at-checkout-for-woocommerce' ) . " <a href='https://wordpress.org/plugins/printus-cloud-printing-for-woocommerce/' target='_blank'>" . self::$learn_more . '</a>',
-            'height'    => '280px',
-            'url'       => 'https://wordpress.org/plugins/delivery-and-pickup-scheduling-for-woocommerce/',
-            'is_option' => false,
-        );
-        $lpac_settings[] = array(
-            'type'      => 'lpac_image',
-            'src'       => LPAC_PLUGIN_ASSETS_PATH_URL . 'admin/img/discord-banner.png',
-            'desc'      => __( 'Join E-Commerce store owners like yourself from around the world in a community tailored at helping your business grow.', 'map-location-picker-at-checkout-for-woocommerce' ) . " <a href='https://lpacwp.com/e-commerce-support-community/?utm_source=plugin-notice&utm_medium=wp-dashboard&utm_campaign=ecom-community' target='_blank'>" . self::$learn_more . '</a>',
-            'height'    => '280px',
-            'url'       => 'https://lpacwp.com/e-commerce-support-community/?utm_source=plugin-notice&utm_medium=wp-dashboard&utm_campaign=ecom-community',
-            'is_option' => false,
+            'type' => 'lpac_soaringleads_plugins',
+            'id'   => 'lpac_soaringleads_plugins',
         );
         $lpac_settings[] = array(
             'type' => 'sectionend',

@@ -16,9 +16,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
 
-use Lpac\Notices\Upsells_Notices;
-use Lpac\Notices\Review_Notices;
-
 /**
  * The Loader class.
  */

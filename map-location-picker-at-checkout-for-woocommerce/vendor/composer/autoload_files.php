@@ -7,5 +7,6 @@ $baseDir = dirname($vendorDir);
 
 return array(
     '8d50dc88e56bace65e1e72f6017983ed' => $vendorDir . '/freemius/wordpress-sdk/start.php',
+    'e9009cc620aa4b52911bab49f82dc8a0' => $vendorDir . '/soaringleads/plugins-page/bootstrap.php',
     '174f5545298fc44fc2ee140f23d4bfef' => $vendorDir . '/wpbp/pointerplus/pointerplus.php',
 );

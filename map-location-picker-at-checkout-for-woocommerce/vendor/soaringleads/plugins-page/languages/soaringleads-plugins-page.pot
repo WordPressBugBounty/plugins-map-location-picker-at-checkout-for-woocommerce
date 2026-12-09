@@ -1,0 +1,139 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-08T20:46:03+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: soaringleads-plugins-page\n"
+
+#: src/Menu.php:113
+msgid "SoaringLeads Plugins"
+msgstr ""
+
+#: src/Page.php:80
+msgid "SoaringLeads plugins"
+msgstr ""
+
+#: src/Page.php:81
+msgid "Plugins for WooCommerce stores that deliver, take pickups and print orders."
+msgstr ""
+
+#: src/Page.php:117
+msgid "Install free"
+msgstr ""
+
+#: src/Page.php:119
+msgid "See PRO features"
+msgstr ""
+
+#: src/Page.php:119
+#: src/Page.php:124
+#: src/Page.php:132
+msgid "Learn more"
+msgstr ""
+
+#: src/Page.php:122
+msgid "Activate"
+msgstr ""
+
+#: src/Page.php:128
+msgid "Upgrade to PRO"
+msgstr ""
+
+#: src/Page.php:130
+msgid "Settings"
+msgstr ""
+
+#: src/Page.php:224
+msgid "Not installed"
+msgstr ""
+
+#: src/Page.php:225
+msgid "Installed"
+msgstr ""
+
+#: src/Page.php:226
+msgid "Active · PRO"
+msgstr ""
+
+#: src/Page.php:226
+msgid "Active"
+msgstr ""
+
+#: src/Plugins.php:38
+msgid "PRO"
+msgstr ""
+
+#: src/Plugins.php:39
+msgid "Add-on"
+msgstr ""
+
+#: src/Plugins.php:50
+msgid "Know exactly where every order goes"
+msgstr ""
+
+#: src/Plugins.php:52
+msgid "Checkout map and address autofill"
+msgstr ""
+
+#: src/Plugins.php:53
+msgid "Store selector and pickup"
+msgstr ""
+
+#: src/Plugins.php:58
+msgid "Shipping cost by region or distance, saved addresses"
+msgstr ""
+
+#: src/Plugins.php:70
+msgid "Delivery and pickup scheduling"
+msgstr ""
+
+#: src/Plugins.php:72
+msgid "Delivery or pickup, date and time slots"
+msgstr ""
+
+#: src/Plugins.php:73
+msgid "Order reminders and time slot fees"
+msgstr ""
+
+#: src/Plugins.php:78
+msgid "Capacity limits, off days, conditional products"
+msgstr ""
+
+#: src/Plugins.php:82
+msgid "Google Calendar: scheduled orders in your calendar"
+msgstr ""
+
+#: src/Plugins.php:95
+msgid "Print every order the moment it arrives"
+msgstr ""
+
+#: src/Plugins.php:97
+msgid "Receipts, invoices and packing slips"
+msgstr ""
+
+#: src/Plugins.php:98
+msgid "Any printer, automatic or on demand"
+msgstr ""
+
+#: src/Plugins.php:103
+msgid "Smart Print Timing"
+msgstr ""
+
+#: src/Plugins.php:116
+msgid "Turn any tablet into an ordering kiosk"
+msgstr ""
+
+#: src/Plugins.php:118
+msgid "Unlimited kiosks, installable as an app"
+msgstr ""
+
+#: src/Plugins.php:119
+msgid "Orders screen and your own branding"
+msgstr ""

@@ -567,6 +567,39 @@ JAVASCRIPT;
 	}
 
 	/**
+	 * Output the other SoaringLeads plugins as cards on a settings page (the "lpac_soaringleads_plugins" field type).
+	 *
+	 * The cards are the ones on the SoaringLeads menu page, from the soaringleads/plugins-page package, with Kikote
+	 * itself left out. The package's classes only load in wp-admin and the field only shows there, but the check
+	 * keeps the settings page working if the package is ever missing.
+	 *
+	 * The section has nothing to save, so it also hides WooCommerce's "Save changes" button.
+	 *
+	 * @param array $value The field's settings (unused; the cards need none).
+	 * @return void
+	 * @since 1.13.0
+	 */
+	public function outputSoaringLeadsPluginCards( $value ): void {
+		// This style is only printed on the section with the cards, so it hides the button there and nowhere else.
+		// WooCommerce's settings form is #mainform and its button sits in a p.submit.
+		?>
+		<style>
+			#mainform p.submit { display: none; }
+		</style>
+		<?php
+		if ( ! class_exists( 'SoaringLeads\PluginsPage\Page' ) ) {
+			return;
+		}
+		?>
+		<tr valign="top">
+			<td colspan="2" style="padding-left: 0;">
+				<?php ( new \SoaringLeads\PluginsPage\Page() )->renderCards( array( 'kikote' ) ); ?>
+			</td>
+		</tr>
+		<?php
+	}
+
+	/**
 	 * Add our custom column to the list of columns.
 	 *
 	 * @param array $columns

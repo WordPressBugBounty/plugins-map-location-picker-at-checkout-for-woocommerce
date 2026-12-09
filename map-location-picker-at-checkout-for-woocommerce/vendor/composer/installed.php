@@ -3,7 +3,7 @@
         'name' => '__root__',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '1427b57bb7a17f239e1a4ecd64750383e384347c',
+        'reference' => '766bf9848cb2fbc0f710b2f008569bfeaee43ecb',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         '__root__' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '1427b57bb7a17f239e1a4ecd64750383e384347c',
+            'reference' => '766bf9848cb2fbc0f710b2f008569bfeaee43ecb',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -62,6 +62,17 @@
             'type' => 'library',
             'install_path' => __DIR__ . '/../mjaschen/phpgeo',
             'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'soaringleads/plugins-page' => array(
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => 'cbd5807521238f3b8c53f5aa3e19dcea73a351ab',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../soaringleads/plugins-page',
+            'aliases' => array(
+                0 => '9999999-dev',
+            ),
             'dev_requirement' => false,
         ),
         'wpbp/pointerplus' => array(

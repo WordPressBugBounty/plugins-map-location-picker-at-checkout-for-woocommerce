@@ -57,13 +57,27 @@ class Notice {
 	}
 
 	/**
-	 * Create the markup for a notice
+	 * Print the markup for a notice.
+	 *
+	 * Uses WordPress's own `notice notice-info` classes, so the notice matches the
+	 * rest of wp-admin and WordPress places it under the page heading like any
+	 * other notice. The calm info style and the plain secondary button keep it from
+	 * competing with the page it sits on (WordPress.org guideline 11 asks for
+	 * upsells and review requests to stay non-intrusive). Every SoaringLeads
+	 * plugin uses this same layout and assets/admin/css/notices.css.
 	 *
 	 * @param string $notice_id The ID of the particular notice.
-	 * @param array  $content The content to add to the notice.
-	 * @return string
+	 * @param array  $content {
+	 *     The content to add to the notice.
+	 *
+	 *     @type string $title Short heading.
+	 *     @type string $body  The message. Basic HTML such as links is allowed.
+	 *     @type string $cta   Text of the call to action button. Defaults to "Learn more".
+	 *     @type string $link  Where the call to action goes. No button when empty.
+	 * }
+	 * @return void
 	 */
-	protected function create_notice_markup( string $notice_id, array $content ) {
+	protected function create_notice_markup( string $notice_id, array $content ): void {
 
 		// Only show the Notice to Admins
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -77,29 +91,33 @@ class Notice {
 			return;
 		}
 
-		$title             = $content['title'] ?? '';
-		$body              = $content['body'] ?? '';
-		$cta_text          = ucwords( $content['cta'] ?? esc_html__( 'Learn more', 'map-location-picker-at-checkout-for-woocommerce' ) );
-		$learn_more_link   = $content['link'] ?? '';
-		$learm_more_output = '';
+		$title           = $content['title'] ?? '';
+		$body            = $content['body'] ?? '';
+		$cta_text        = ucwords( $content['cta'] ?? __( 'Learn more', 'map-location-picker-at-checkout-for-woocommerce' ) );
+		$learn_more_link = $content['link'] ?? '';
 
-		if ( ! empty( $learn_more_link ) ) {
-			$learm_more_output = "<li id='lpac-notice-cta'><a target='_blank' href='$learn_more_link' style='color: #2b4fa3'><span class='dashicons dashicons-share-alt2'></span>$cta_text</a></li>";
-		}
+		$dismiss_url  = $this->create_dismiss_url( $notice_id );
+		$dismiss_text = __( 'Dismiss', 'map-location-picker-at-checkout-for-woocommerce' );
 
-		$dismiss_url  = esc_html( $this->create_dismiss_url( $notice_id ) );
-		$dismiss_text = esc_html__( 'Dismiss', 'map-location-picker-at-checkout-for-woocommerce' );
+		// The plugin icon is decorative (the title says whose notice it is), hence the empty alt.
+		$logo_url = LPAC_PLUGIN_ASSETS_PATH_URL . 'img/logo.png';
 		?>
-			<div class="update-nag lpac-admin-notice">
-			<div class="lpac-notice-logo"></div> 
-			<p class="lpac-notice-title"><?php echo esc_html( $title ); ?></p> 
-			<p class="lpac-notice-body"><?php echo wp_kses_post( $body ); ?></p>
-			<ul class="lpac-notice-body">
-			<?php echo wp_kses_post( $learm_more_output ); ?>
-			<li id="lpac-notice-dismiss"><a href="<?php echo esc_attr( $dismiss_url ); ?>" style="color: #2b4fa3"> <span class="dashicons dashicons-dismiss"></span><?php echo esc_html( $dismiss_text ); ?></a></li>
-			</ul>
+		<div class="notice notice-info lpac-admin-notice" data-notice-id="<?php echo esc_attr( $notice_id ); ?>">
+			<img class="lpac-notice-logo" src="<?php echo esc_url( $logo_url ); ?>" alt="" width="40" height="40">
+			<div class="lpac-notice-content">
+				<p class="lpac-notice-title"><strong><?php echo esc_html( $title ); ?></strong></p>
+				<p class="lpac-notice-body"><?php echo wp_kses_post( $body ); ?></p>
+				<p class="lpac-notice-actions">
+					<?php if ( ! empty( $learn_more_link ) ) : ?>
+						<a class="button" href="<?php echo esc_url( $learn_more_link ); ?>" target="_blank" rel="noopener noreferrer">
+							<?php echo esc_html( $cta_text ); ?>
+							<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'map-location-picker-at-checkout-for-woocommerce' ); ?></span>
+						</a>
+					<?php endif; ?>
+					<a class="lpac-notice-dismiss" href="<?php echo esc_url( $dismiss_url ); ?>"><?php echo esc_html( $dismiss_text ); ?></a>
+				</p>
 			</div>
-
+		</div>
 		<?php
 	}
 

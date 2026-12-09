@@ -12,6 +12,7 @@
  */
 namespace Lpac\Controllers;
 
+use Lpac\Helpers\PickupDetector;
 /**
  * Class Map Visibility Controller.
  */
@@ -107,7 +108,6 @@ class Map_Visibility_Controller {
      * @return void
      */
     public function checkout_map_visibility_ajax_handler() {
-        $override = '';
         $available_shipping_methods = $this->get_customer_available_shipping_methods();
         /**
          * Check all available shipping methods presented to the user.
@@ -115,13 +115,7 @@ class Map_Visibility_Controller {
          * If they're all local pickup methods, then don't hide the map or else
          * it would lock them into their selection and LPAC would not be able to show the map again without customer making use of autocomplete or some other feature that would show the map.
          */
-        foreach ( $available_shipping_methods as $shipping_method ) {
-            if ( strpos( $shipping_method, 'local_pickup' ) === false ) {
-                $override = false;
-                break;
-            }
-            $override = true;
-        }
+        $override = PickupDetector::allRatesArePickup( $available_shipping_methods );
         $override = apply_filters( 'lpac_override_map_visibility', $override );
         if ( $override ) {
             wp_send_json_success( true );
@@ -155,6 +149,11 @@ class Map_Visibility_Controller {
         $checkout_shipping_method = WC()->session->get( 'chosen_shipping_methods' )[0] ?? '';
         if ( empty( $checkout_shipping_method ) ) {
             // In these instances, map will also show if no shipping methods are available for customer
+            return true;
+        }
+        // The Checkout block's Local Pickup rates end in a pickup location index, not a shipping method instance ID, so
+        // they must not match an instance ID saved in this setting. Block pickup gets its own option in 1.14.0.
+        if ( PickupDetector::isBlocksPickupRate( $checkout_shipping_method ) ) {
             return true;
         }
         $parts = explode( ':', $checkout_shipping_method );
